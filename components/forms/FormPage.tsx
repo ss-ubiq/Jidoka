@@ -36,7 +36,7 @@ export function FormPage({
   return (
     <>
       <PageHeader eyebrow={eyebrow} title={title} lead={lead} crumbs={crumbs} motif={motif} />
-      <div className="container-page grid gap-12 py-14 lg:grid-cols-[1fr_18rem]">
+      <div className="container-page grid grid-cols-1 gap-12 py-14 lg:grid-cols-[minmax(0,1fr)_18rem]">
         <div className="max-w-2xl">
           {note && (
             <div className="mb-8 rounded-lg border border-accent/20 bg-accent-soft/50 p-4 text-sm text-fg-subtle">

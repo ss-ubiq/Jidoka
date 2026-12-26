@@ -16,12 +16,18 @@
 export type Redirect = { source: string; destination: string; permanent: boolean };
 
 export const redirects: Redirect[] = [
+  // --- Renamed December 2026 to match what each catalogue actually contains ---
+  { source: "/products/industrial-materials/urethane-plates", destination: "/products/industrial-materials/heat-insulating-plates", permanent: true },
+  { source: "/products/machine-standard-components/washer-and-shaft-collar", destination: "/products/machine-standard-components/washers-and-shims", permanent: true },
+  { source: "/products/linear-motion-and-bearings/shaft-support-fixed-right-angle", destination: "/products/linear-motion-and-bearings/shaft-collars", permanent: true },
+  { source: "/products/power-transmission/urethane-rollers", destination: "/products/power-transmission/industrial-rollers-and-conveyor-rollers", permanent: true },
+
   // --- Legacy product pages (ec.jidoka.in /product/<slug>/) → closest new page ---
   { source: "/product/oil-free-bushing", destination: "/products/linear-motion-and-bearings/oil-free-bushing", permanent: true },
   { source: "/product/guide-shaft", destination: "/products/linear-motion-and-bearings/guide-shaft", permanent: true },
   { source: "/product/xy-table", destination: "/products/linear-motion-and-bearings/manual-displacement-table", permanent: true },
-  { source: "/product/ball-roller", destination: "/products/linear-motion-and-bearings", permanent: true },
-  { source: "/product/conveyer-rollers", destination: "/products/power-transmission/roller", permanent: true },
+  { source: "/product/ball-roller", destination: "/products/power-transmission/roller", permanent: true },
+  { source: "/product/conveyer-rollers", destination: "/products/power-transmission/industrial-rollers-and-conveyor-rollers", permanent: true },
   { source: "/product/sealing-ring", destination: "/products/machine-standard-components/sealing-ring", permanent: true },
   { source: "/product/handles", destination: "/products/functional-components/handles", permanent: true },
   { source: "/product/hinge-pins", destination: "/products/functional-components/hinge-and-cantilever-pin", permanent: true },

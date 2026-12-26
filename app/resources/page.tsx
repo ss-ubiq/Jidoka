@@ -6,14 +6,14 @@ import { FileText, Ruler, Layers, BookOpen, ArrowRight, SlidersHorizontal } from
 import { catalogueProducts } from "@/lib/catalog";
 import { tools } from "@/data/tools";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = { alternates: { canonical: "/resources" },
   title: "Technical Library",
   description:
-    "JIDOKA technical library — product catalogues (download), datasheets, CAD, drawings, selection guides and FAQs. Only genuinely available resources are published.",
+    "JIDOKA technical library: download product catalogues, read selection guides, and request CAD files, drawings and datasheets.",
 };
 
 export default function Page() {
-  const catCount = catalogueProducts.filter((p) => p.catalogueFile).length;
+  const catCount = new Set(catalogueProducts.flatMap((p) => p.catalogueFile ?? [])).size;
   return (
     <>
       <PageHeader
@@ -49,7 +49,7 @@ export default function Page() {
         <section className="mt-10">
           <h2 className="text-xl font-semibold text-fg">Interactive tools</h2>
           <p className="mt-1 text-sm text-muted">Build a catalogue-valid part number step by step, then send it for quotation.</p>
-          <div className="mt-5 grid gap-4 sm:grid-cols-2">
+          <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
             {tools.map((t) => (
               <Link
                 key={t.slug}
@@ -69,7 +69,7 @@ export default function Page() {
           </div>
         </section>
 
-        <div className="mt-6 grid gap-4 sm:grid-cols-3">
+        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
           {[
             { icon: Ruler, title: "Datasheets & Drawings", desc: "Technical data and dimensioned drawings, per product on request." },
             { icon: Layers, title: "CAD", desc: "CAD files to drop into your assembly, per product on request." },

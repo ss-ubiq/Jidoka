@@ -102,6 +102,12 @@ export async function POST(req: Request) {
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(record.email)) {
     return bad("Please enter a valid email address.");
   }
+  // Someone who asks to be called or messaged has to leave a number we can use.
+  const digits = (record.phone ?? "").replace(/\D/g, "").length;
+  if (record.phone?.trim() && (digits < 7 || digits > 15)) return bad("Please enter a valid phone number.");
+  if (/^(Phone|WhatsApp)$/.test(record.preferredContact ?? "") && !digits) {
+    return bad(`Please add your phone number so we can reach you by ${record.preferredContact}.`);
+  }
 
   // ---- files -------------------------------------------------------------
   const files = form.getAll("files").filter((f): f is File => f instanceof File && f.size > 0);

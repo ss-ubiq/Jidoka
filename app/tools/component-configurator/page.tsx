@@ -3,8 +3,6 @@ import Link from "next/link";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { PageHeader } from "@/components/site/PageHeader";
 import { CtaBand, PlaceholderNotice } from "@/components/site/CtaBand";
-import { JsonLd } from "@/components/site/JsonLd";
-import { breadcrumbLd } from "@/lib/jsonld";
 import { sectionByKey, productHref } from "@/data/catalogueSections";
 import { catalogueProducts } from "@/data/products";
 
@@ -12,9 +10,10 @@ import { catalogueProducts } from "@/data/products";
 const FILE = "/tools/component-configurator.embed.html";
 
 export const metadata: Metadata = {
-  title: "Component Configurator",
+  title: "Component Configurator – Build a Part Number",
+  alternates: { canonical: "/tools/component-configurator" },
   description:
-    "Interactive part number configurator covering the full supplier catalogue — pick a catalogue section, product family and every size and option the book lists to build a catalogue-valid item code, then send it for quotation.",
+    "Build a part number online: choose the product, size and options from 50 catalogue sections, then send the code for a quotation.",
 };
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ cat?: string }> }) {
@@ -31,7 +30,6 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ c
   ];
   return (
     <>
-      <JsonLd data={[breadcrumbLd(crumbs)]} />
       <PageHeader
         motif="bearing"
         eyebrow="Engineering Tool · All Catalogues"
@@ -81,7 +79,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ c
       </PageHeader>
 
       <div className="container-page py-8">
-        <ol className="mb-6 grid gap-3 sm:grid-cols-3">
+        <ol className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
           {[
             ["Find the product", "50 catalogue sections, 1,227 product families — each with its photo, dimensioned drawing and catalogue page number."],
             ["Build the code", "Type, material, bore, length, tolerance, thread and any optional processing the catalogue offers."],

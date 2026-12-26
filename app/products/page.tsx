@@ -6,10 +6,10 @@ import { CtaBand } from "@/components/site/CtaBand";
 import { Badge } from "@/components/ui/Primitives";
 import { familiesByDemand, productsOf } from "@/lib/catalog";
 
-export const metadata: Metadata = {
-  title: "Products — Engineering Component Explorer",
+export const metadata: Metadata = { alternates: { canonical: "/products" },
+  title: "Industrial Products – 12 Component Families",
   description:
-    "Explore JIDOKA's industrial components across 12 engineering families — mould & die, linear motion, springs, power transmission, pneumatics, automation and more.",
+    "Explore JIDOKA's industrial components in 12 families: mould & die, linear motion, springs, power transmission, pneumatics and automation.",
 };
 
 export default function ProductsPage() {
@@ -24,7 +24,7 @@ export default function ProductsPage() {
       />
 
       <div className="container-page py-14">
-        <div className="grid gap-5 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           {familiesByDemand.map((f) => {
             const count = productsOf(f.id).length;
             return (

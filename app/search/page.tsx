@@ -5,20 +5,43 @@ import { matchTool } from "@/data/tools";
 import { SearchBox } from "@/components/search/SearchBox";
 import { TrackOnMount } from "@/components/analytics/TrackOnMount";
 import { classifyQuery } from "@/lib/analytics";
-import { searchCatalogue } from "@/lib/catalog";
+import { familyById, searchCatalogue } from "@/lib/catalog";
 import { asOne, searchAsOne } from "@/data/asOne";
+import { clunt } from "@/data/clunt";
+import { itemHref, normaliseQuery, searchItems } from "@/lib/catalogueItems";
+import { correctSpelling, itemsForGuide, searchGuides } from "@/lib/guides";
+
+const MAX_ITEMS = 150;
+
+function findAll(query: string) {
+  const words = normaliseQuery(query);
+  const guides = searchGuides(words);
+  // "circlip" is printed as "retaining ring" in the book, so fall back to the guide's own list.
+  const items = searchItems(query);
+  const itemHits = items.length > 0 || !guides[0]?.exact ? items : itemsForGuide(guides[0].guide.slug);
+  const hits = searchCatalogue(words);
+  const asOneHits = searchAsOne(words);
+  const cluntHit = /\bclunt\b/.test(words) || words === "bearing";
+  const total = hits.length + guides.length + itemHits.length + asOneHits.length + (cluntHit ? 1 : 0);
+  return { hits, guideHits: guides.map((g) => g.guide), itemHits, asOneHits, cluntHit, total };
+}
 
 export const metadata: Metadata = {
   title: "Search",
   description: "Search JIDOKA products, part numbers, component families and applications.",
+  // Endless result pages would compete with the real product pages in Google.
+  robots: { index: false, follow: true },
 };
 
 export default async function SearchPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const { q = "" } = await searchParams;
   const query = q.trim();
-  const hits = query ? searchCatalogue(query) : [];
-  const asOneHits = searchAsOne(query);
-  const total = hits.length + asOneHits.length;
+  let found = findAll(query);
+  const corrected = query && found.total === 0 ? correctSpelling(normaliseQuery(query)) : null;
+  const retry = corrected ? findAll(corrected) : null;
+  const usedCorrection = !!retry && retry.total > 0;
+  if (usedCorrection) found = retry;
+  const { hits, guideHits, itemHits, asOneHits, cluntHit, total } = found;
   const toolMatch = query ? matchTool(query) : null;
 
   const familyHits = hits.filter((h) => h.kind === "family");
@@ -70,9 +93,23 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
           )}
           <p className="text-sm text-muted">
             {total > 0
-              ? `${total} result${total > 1 ? "s" : ""} for “${query}”`
+              ? `${total} result${total > 1 ? "s" : ""} for “${usedCorrection ? corrected : query}”${usedCorrection ? ` (you typed “${query}”)` : ""}`
               : `No exact match for “${query}”`}
           </p>
+
+          {guideHits.length > 0 && (
+            <ResultGroup icon={Boxes} title="Component Pages">
+              {guideHits.map((k) => (
+                <ResultRow key={k.slug} href={`/components/${k.slug}`} title={k.term} sub={k.intro} tag={familyById.get(k.familyId)?.code ?? "—"} />
+              ))}
+            </ResultGroup>
+          )}
+
+          {cluntHit && (
+            <ResultGroup icon={Boxes} title="Brands">
+              <ResultRow href={clunt.href} title="CLUNT Bearings" sub={clunt.status} tag="CL" />
+            </ResultGroup>
+          )}
 
           {familyHits.length > 0 && (
             <ResultGroup icon={Boxes} title="Product Families">
@@ -100,6 +137,14 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
                   sub={h.product.code}
                   tag={h.family?.code ?? "—"}
                 />
+              ))}
+            </ResultGroup>
+          )}
+
+          {itemHits.length > 0 && (
+            <ResultGroup icon={Package} title={`Types & Part Numbers (${itemHits.length > MAX_ITEMS ? `first ${MAX_ITEMS} of ${itemHits.length}` : itemHits.length})`}>
+              {itemHits.slice(0, MAX_ITEMS).map((i, n) => (
+                <ResultRow key={n} href={itemHref(i)} title={i.title} sub={`${i.group} · ${i.codes.join(", ")}`} tag={i.codes[0].slice(0, 3)} />
               ))}
             </ResultGroup>
           )}

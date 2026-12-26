@@ -8,13 +8,14 @@ import { CtaBand, PlaceholderNotice } from "@/components/site/CtaBand";
 import { CatalogueDownload } from "@/components/products/CatalogueDownload";
 import { JsonLd } from "@/components/site/JsonLd";
 import { TrackOnMount } from "@/components/analytics/TrackOnMount";
-import { familyItemListLd, breadcrumbLd } from "@/lib/jsonld";
+import { familyItemListLd } from "@/lib/jsonld";
 import { Badge } from "@/components/ui/Primitives";
 import { families, familyBySlug, productsOf, relatedFamilies } from "@/lib/catalog";
 import { keywordsByFamily } from "@/data/keywords";
 import { toolsByFamily, toolsBySubfamily } from "@/data/tools";
 import { subfamilyConfigureHref } from "@/data/catalogueSections";
-import { slugify } from "@/lib/utils";
+import { clunt } from "@/data/clunt";
+import { metaText, slugify } from "@/lib/utils";
 
 export function generateStaticParams() {
   return families.map((f) => ({ slug: f.slug }));
@@ -25,8 +26,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const family = familyBySlug.get(slug);
   if (!family) return {};
   return {
-    title: `${family.name} — ${family.tagline}`,
-    description: family.blurb,
+    title: `${family.name} Supplier`,
+    description: metaText(family.blurb),
+    alternates: { canonical: `/products/${family.slug}` },
   };
 }
 
@@ -43,7 +45,7 @@ export default async function FamilyPage({ params }: { params: Promise<{ slug: s
 
   return (
     <>
-      <JsonLd data={[familyItemListLd(family, products), breadcrumbLd(crumbs)]} />
+      <JsonLd data={[familyItemListLd(family, products)]} />
       <TrackOnMount event="family_view" props={{ family: family.id }} />
       <PageHeader
         eyebrow={`${family.code} · Component Family`}
@@ -69,18 +71,28 @@ export default async function FamilyPage({ params }: { params: Promise<{ slug: s
         </div>
       </PageHeader>
 
-      <div className="container-page grid gap-12 py-14 lg:grid-cols-[1fr_18rem]">
+      <div className="container-page grid grid-cols-1 gap-12 py-14 lg:grid-cols-[minmax(0,1fr)_18rem]">
         <div className="space-y-14">
+          {family.id === clunt.familyId && (
+            <section className="rounded-lg border border-accent/30 bg-accent-soft/40 p-5">
+              <h2 className="text-base font-semibold text-fg">{clunt.status}</h2>
+              <p className="mt-1 text-sm text-fg-subtle">{clunt.summary}</p>
+              <Link href={clunt.href} className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline">
+                About CLUNT bearings <ArrowRight className="h-4 w-4" />
+              </Link>
+            </section>
+          )}
           {/* Subfamilies */}
           <section>
             <h2 className="flex items-center gap-2 text-xl font-semibold text-fg">
               <Layers className="h-5 w-5 text-accent" /> Subfamilies
             </h2>
-            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {family.subfamilies.map((sub) => {
                 // A subfamily with its own dedicated tool keeps it; everything else that
                 // maps to a transcribed catalogue opens the Component Configurator there.
                 const specialised = toolsBySubfamily[sub.name] ?? [];
+                const page = products.find((p) => p.name === sub.product);
                 const configureHref = specialised.length ? null : subfamilyConfigureHref(sub.product);
                 return (
                 <div
@@ -88,7 +100,9 @@ export default async function FamilyPage({ params }: { params: Promise<{ slug: s
                   className="flex items-center justify-between rounded-lg border border-border bg-surface p-4 shadow-card"
                 >
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-medium text-fg">{sub.name}</p>
+                    <p className="truncate text-sm font-medium text-fg">
+                      {page ? <Link href={`/products/${family.slug}/${page.slug}`} className="hover:text-accent hover:underline">{sub.name}</Link> : sub.name}
+                    </p>
                     {sub.product ? (
                       <p className="truncate text-xs text-muted">Catalogue: {sub.product}</p>
                     ) : (
@@ -134,7 +148,7 @@ export default async function FamilyPage({ params }: { params: Promise<{ slug: s
                 Verified products in the JIDOKA catalogue. Technical data is available in the product
                 catalogue documents — request it with a quote.
               </p>
-              <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {products.map((p) => (
                   <Link
                     key={p.code}
@@ -160,7 +174,7 @@ export default async function FamilyPage({ params }: { params: Promise<{ slug: s
             <section>
               <h2 className="text-xl font-semibold text-fg">Interactive tools</h2>
               <p className="mt-1 text-sm text-muted">Build a catalogue-valid part number, then send it for quotation.</p>
-              <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {familyTools.map((t) => (
                   <Link
                     key={t.slug}
@@ -207,7 +221,7 @@ export default async function FamilyPage({ params }: { params: Promise<{ slug: s
                 { q: "Where is it used?", a: `Typical applications include ${family.applications.map((a) => a.replace(/-/g, " ")).join(", ")}.` },
                 { q: "What information does JIDOKA need to quote it?", a: "Type/size, material, quantity and application — plus a drawing, photo or part number where you have one. Send what you have; we'll fill the gaps." },
               ].map((row) => (
-                <div key={row.q} className="grid gap-1 p-5 sm:grid-cols-[14rem_1fr]">
+                <div key={row.q} className="grid grid-cols-1 gap-1 p-5 sm:grid-cols-[14rem_1fr]">
                   <dt className="text-sm font-medium text-fg">{row.q}</dt>
                   <dd className="text-sm leading-relaxed text-fg-subtle">{row.a}</dd>
                 </div>
@@ -221,7 +235,7 @@ export default async function FamilyPage({ params }: { params: Promise<{ slug: s
               <h2 className="flex items-center gap-2 text-xl font-semibold text-fg">
                 <Link2 className="h-5 w-5 text-accent" /> Commonly used with
               </h2>
-              <div className="mt-5 grid gap-3 sm:grid-cols-3">
+              <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
                 {related.map((r) => (
                   <Link
                     key={r.id}

@@ -28,7 +28,7 @@ export function DiscoveryHub({
     <>
       <PageHeader eyebrow={eyebrow} title={title} lead={lead} crumbs={crumbs} motif={motif} />
       <div className="container-page py-14">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((item) => (
             <Link
               key={item.slug}
@@ -77,7 +77,7 @@ export function DiscoveryDetail({
         motif={motifFor(item.slug)}
       />
 
-      <div className="container-page grid gap-12 py-14 lg:grid-cols-[1fr_17rem]">
+      <div className="container-page grid grid-cols-1 gap-12 py-14 lg:grid-cols-[minmax(0,1fr)_17rem]">
         <div className="space-y-14">
           {/* Common component needs → families (§30) */}
           <section>
@@ -85,7 +85,7 @@ export function DiscoveryDetail({
               <Boxes className="h-5 w-5 text-accent" /> Common component needs
             </h2>
             <p className="mt-1 text-sm text-muted">The JIDOKA component families most used in {item.name.toLowerCase()}.</p>
-            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
               {families.map((f) => (
                 <Link
                   key={f.id}
@@ -111,7 +111,7 @@ export function DiscoveryDetail({
               <h2 className="flex items-center gap-2 text-xl font-semibold text-fg">
                 <ListChecks className="h-5 w-5 text-accent" /> Technical considerations
               </h2>
-              <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+              <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {item.considerations.map((c) => (
                   <li key={c} className="flex gap-3 rounded-lg border border-border bg-surface p-4 shadow-card">
                     <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-accent" />

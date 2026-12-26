@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/Primitives";
 /** PRODUCTS mega-menu (§53) — all 12 families + quick links. */
 export function ProductsMegaMenu({ onNavigate }: { onNavigate?: () => void }) {
   return (
-    <div className="grid gap-6 lg:grid-cols-[1fr_15rem]">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_15rem]">
       <div>
         <div className="mb-3 flex items-center justify-between">
           <p className="eyebrow">Component Families</p>
@@ -40,6 +40,9 @@ export function ProductsMegaMenu({ onNavigate }: { onNavigate?: () => void }) {
         </Link>
         <Link href="/as-one" onClick={onNavigate} className="flex items-center justify-between rounded-md px-2 py-1.5 text-sm text-fg hover:bg-surface">
           AS ONE range <ArrowRight className="h-3.5 w-3.5 text-muted" />
+        </Link>
+        <Link href="/clunt" onClick={onNavigate} className="flex items-center justify-between rounded-md px-2 py-1.5 text-sm text-fg hover:bg-surface">
+          CLUNT bearings <ArrowRight className="h-3.5 w-3.5 text-muted" />
         </Link>
         <Link href="/search" onClick={onNavigate} className="flex items-center justify-between rounded-md px-2 py-1.5 text-sm text-fg hover:bg-surface">
           Part number search <ArrowRight className="h-3.5 w-3.5 text-muted" />

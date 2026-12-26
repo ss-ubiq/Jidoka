@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { FormPage } from "@/components/forms/FormPage";
-export const metadata: Metadata = { title: "Send Your Requirement", description: "Don't know the exact product? Describe what you're building and send a drawing, photo, CAD or BOM. JIDOKA's engineers will help you find the right component." };
+export const metadata: Metadata = { alternates: { canonical: "/send-requirement" }, title: "Send Your Component Requirement", description: "Don't know the exact product? Describe what you're building and send a drawing, photo, CAD or BOM. JIDOKA's engineers will help you find the right component." };
 export default function Page() {
   return (
     <FormPage

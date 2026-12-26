@@ -3,16 +3,15 @@ import Link from "next/link";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { PageHeader } from "@/components/site/PageHeader";
 import { CtaBand, PlaceholderNotice } from "@/components/site/CtaBand";
-import { JsonLd } from "@/components/site/JsonLd";
-import { breadcrumbLd } from "@/lib/jsonld";
 import { tools } from "@/data/tools";
 
 const tool = tools.find((t) => t.slug === "shaft-configurator")!;
 
 export const metadata: Metadata = {
   title: "Linear Shaft Configurator",
+  alternates: { canonical: "/tools/shaft-configurator" },
   description:
-    "Interactive linear shaft part number configurator — choose family, material, diameter, length, end dimensions and optional processing to build a catalogue-valid JIDOKA item code, then request a quote.",
+    "Configure a linear shaft online: choose the material, diameter, length and end machining, get the part number and request a quote.",
 };
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ code?: string }> }) {
@@ -26,7 +25,6 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ c
   ];
   return (
     <>
-      <JsonLd data={[breadcrumbLd(crumbs)]} />
       <PageHeader
         motif="bearing"
         eyebrow="Engineering Tool · Linear Motion"
@@ -63,7 +61,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ c
       </PageHeader>
 
       <div className="container-page py-8">
-        <ol className="mb-6 grid gap-3 sm:grid-cols-3">
+        <ol className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
           {[
             ["Pick the shaft type", "Solid or hollow, plain or with tapped, threaded or stepped ends — straight from the catalogue pages."],
             ["Set the dimensions", "Diameter, length, end sizes and optional processing. The tool only allows combinations the catalogue lists."],

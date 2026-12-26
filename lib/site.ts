@@ -9,8 +9,8 @@
 // JIDOKA registered office (confirmed).
 const officeAddress = {
   name: "Jidoka Automation India LLP",
-  full: "Jidoka Automation India LLP, 1102, 11th Floor, Tower-B, ATS Bouquet, Jaypee Wishtown Internal Rd, Block B, Sector 132, Noida, Uttar Pradesh 201304",
-  street: "1102, 11th Floor, Tower-B, ATS Bouquet, Jaypee Wishtown Internal Rd, Block B, Sector 132",
+  full: "Jidoka Automation India LLP, 1104, 11th Floor, Tower-B, ATS Bouquet, Jaypee Wishtown Internal Rd, Block B, Sector 132, Noida, Uttar Pradesh 201304",
+  street: "1104, 11th Floor, Tower-B, ATS Bouquet, Jaypee Wishtown Internal Rd, Block B, Sector 132",
   locality: "Noida",
   region: "Uttar Pradesh",
   postalCode: "201304",

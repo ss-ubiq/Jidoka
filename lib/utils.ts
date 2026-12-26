@@ -28,3 +28,12 @@ export function slugify(input: string): string {
     .replace(/[\s_]+/g, "-")
     .replace(/-+/g, "-");
 }
+
+/** Trims text to what Google shows under a result, ending on a whole sentence if possible. */
+export function metaText(text: string, max = 158): string {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max);
+  const sentence = cut.lastIndexOf(". ");
+  if (sentence >= 80) return cut.slice(0, sentence + 1);
+  return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[\s,;:–—&-]+$/, "")}…`;
+}

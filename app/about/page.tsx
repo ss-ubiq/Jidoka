@@ -5,7 +5,8 @@ import { PageHeader } from "@/components/site/PageHeader";
 import { CtaBand } from "@/components/site/CtaBand";
 import { families } from "@/data/families";
 import { asOne } from "@/data/asOne";
-export const metadata: Metadata = { title: "About JIDOKA", description: "JIDOKA supplies precision industrial components and engineering solutions for automation, mould & die, machine building and manufacturing." };
+import { clunt } from "@/data/clunt";
+export const metadata: Metadata = { alternates: { canonical: "/about" }, title: "About JIDOKA – Component Supplier in Noida", description: "JIDOKA supplies precision industrial components and engineering solutions for automation, mould & die, machine building and manufacturing." };
 const pillars = [
   { title: "What we do", body: "We help industrial companies find, specify, source and discuss components for machines, tooling, automation and manufacturing — across twelve engineering families." },
   { title: "How we work", body: "You send a part number, a drawing, a photo or a requirement. Our engineering team reviews it and responds with a quotation, an alternative or a recommendation — never an invented equivalence." },
@@ -16,7 +17,7 @@ export default function Page() {
     <>
       <PageHeader motif="caliper" eyebrow="About JIDOKA" title="An engineering partner for industrial components" lead="JIDOKA combines a broad, engineering-organised component range with genuine technical support — so you don't have to figure everything out on your own." crumbs={[{ label: "Home", href: "/" }, { label: "About" }]} />
       <div className="container-page py-14">
-        <div className="grid gap-4 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
           {pillars.map((p) => (
             <div key={p.title} className="rounded-xl border border-border bg-surface p-7 shadow-card">
               <h2 className="text-lg font-semibold text-fg">{p.title}</h2>
@@ -40,6 +41,14 @@ export default function Page() {
               </li>
             ))}
           </ul>
+        </div>
+        <div className="mt-6 rounded-xl border border-border bg-surface p-7 shadow-card">
+          <h2 className="text-lg font-semibold text-fg">{clunt.status}</h2>
+          <p className="mt-2 max-w-2xl text-sm text-fg-subtle">{clunt.summary}</p>
+          <p className="mt-1 text-xs text-muted">{clunt.validity}</p>
+          <Link href={clunt.href} className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline">
+            About CLUNT bearings <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
         <div className="mt-6 rounded-xl border border-border bg-surface p-7 shadow-card">
           <h2 className="text-lg font-semibold text-fg">{asOne.status}</h2>

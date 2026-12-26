@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { FormPage } from "@/components/forms/FormPage";
-export const metadata: Metadata = { title: "Find an Alternative / Replacement", description: "Submit an existing part number, supplier, drawing or photo for technical review. JIDOKA proposes an equivalent only when technical equivalence is verified." };
+export const metadata: Metadata = { alternates: { canonical: "/engineering/find-an-alternative" }, title: "Find an Alternative / Replacement", description: "Submit an existing part number, supplier, drawing or photo for technical review. JIDOKA proposes an equivalent only when technical equivalence is verified." };
 export default function Page() {
   return (
     <FormPage

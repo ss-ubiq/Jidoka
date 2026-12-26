@@ -28,3 +28,7 @@ docs/jidoka-implementation-plan.md
 # Launch readiness report: enumerates residual weaknesses and outstanding owner actions.
 # This repository is PUBLIC, so it stays local alongside the other internal docs.
 docs/jidoka-launch-readiness-report.md
+
+# Supplier catalogue photos withheld until permission is confirmed. This repository is
+# public, so they stay local. See scripts/supplier-photos.mjs.
+/supplier-photos/

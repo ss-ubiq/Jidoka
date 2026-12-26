@@ -3,14 +3,20 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, FileText, HelpCircle, Link2, Factory, Package, ClipboardList, SlidersHorizontal } from "lucide-react";
 import { PageHeader } from "@/components/site/PageHeader";
+import { ShareLinks } from "@/components/site/ShareLinks";
 import { motifFor } from "@/components/site/HeaderVisual";
 import { CtaBand, PlaceholderNotice } from "@/components/site/CtaBand";
 import { CatalogueDownload } from "@/components/products/CatalogueDownload";
 import { JsonLd } from "@/components/site/JsonLd";
 import { TrackOnMount } from "@/components/analytics/TrackOnMount";
-import { productLd, breadcrumbLd } from "@/lib/jsonld";
-import { allProductPaths, resolveProduct, relatedProducts, relatedFamilies } from "@/lib/catalog";
-import { catalogueHref } from "@/lib/utils";
+import { productLd } from "@/lib/jsonld";
+import { allProductPaths, resolveProduct, catalogueProducts, relatedProducts, relatedFamilies } from "@/lib/catalog";
+import { catalogueHref, metaText } from "@/lib/utils";
+import { groupsForProduct } from "@/lib/catalogueItems";
+import { guidesForProduct } from "@/lib/guides";
+import { CatalogueGroups } from "@/components/products/CatalogueGroups";
+import { OpenTargetGroup } from "@/components/products/OpenTargetGroup";
+import { productPhotos } from "@/data/productPhotos";
 import { toolsByProduct, toolHrefForProduct } from "@/data/tools";
 
 export function generateStaticParams() {
@@ -26,9 +32,17 @@ export async function generateMetadata({
   const resolved = resolveProduct(slug, product);
   if (!resolved) return {};
   const { family, product: p } = resolved;
+  const groups = groupsForProduct(p.code);
+  const parts = catalogueProducts.filter((x) => x.partOf === p.code);
+  const inside = [...parts, ...groups].slice(0, 3).map((g) => g.name).join(", ");
   return {
-    title: `${p.name} — ${family.name}`,
-    description: `${p.name} from JIDOKA's ${family.name} range. Catalogue, technical data and quotation on request. ${family.tagline}.`,
+    title: p.name.length <= 26 ? `${p.name} – Types & Part Numbers` : p.name.length <= 38 ? `${p.name} – Catalogue` : p.name,
+    description: metaText(
+      groups.length
+        ? `${p.name}: types, order codes and PDF catalogue. Request a price from JIDOKA India. Includes ${inside}.`
+        : `${p.name} from JIDOKA India. Download the catalogue and request a price. ${family.tagline}.`,
+    ),
+    alternates: { canonical: `/products/${family.slug}/${p.slug}` },
   };
 }
 
@@ -45,25 +59,44 @@ export default async function ProductPage({
   const relFamilies = relatedFamilies(family);
 
   const refLabel = `${p.name} (${p.code})`;
+  const groups = groupsForProduct(p.code);
+  // A category with sub-categories also shows their guides.
+  const guides = [...new Set([...catalogueProducts.filter((x) => x.partOf === p.code), p].flatMap((x) => guidesForProduct(x.code, family.id)))].slice(0, 6);
+  // Built from the catalogue itself, so each product page says something of its own.
+  const parts = catalogueProducts
+    .filter((x) => x.partOf === p.code)
+    .map((x) => ({ ...x, groups: groupsForProduct(x.code) }));
+  const parent = catalogueProducts.find((x) => x.code === p.partOf);
+  const allGroups = [...parts.flatMap((x) => x.groups), ...groups];
+  const types = allGroups.reduce((n, g) => n + g.items.length, 0);
+  const codes = allGroups.reduce((n, g) => n + g.items.reduce((m, i) => m + i.codes.length, 0), 0);
+  const topics = [...parts, ...groups].map((g) => g.name);
+  const names = topics.slice(0, 4).join(", ");
+  const summary =
+    types > 0
+      ? `${names}${topics.length > 4 ? " and more" : ""}: ${types} ${types === 1 ? "type" : "types"} and ${codes} order ${codes === 1 ? "code" : "codes"} in the ${p.name} catalogue, quoted by JIDOKA for customers across India.`
+      : `${p.name} from JIDOKA's ${family.name} range, quoted for customers across India.`;
   const productTools = toolsByProduct[p.code] ?? [];
 
   const crumbs = [
     { label: "Home", href: "/" },
     { label: "Products", href: "/products" },
     { label: family.name, href: `/products/${family.slug}` },
+    ...(parent ? [{ label: parent.name, href: `/products/${family.slug}/${parent.slug}` }] : []),
     { label: p.name },
   ];
 
   return (
     <>
-      <JsonLd data={[productLd(p, family), breadcrumbLd(crumbs)]} />
+      <JsonLd data={[productLd(p, family, summary)]} />
       <TrackOnMount event="product_view" props={{ code: p.code, family: family.id }} />
       <PageHeader
         eyebrow={`${family.name} · ${p.code}`}
         title={p.name}
-        lead={`${p.name} is part of JIDOKA's ${family.name} range — ${family.tagline.toLowerCase()}.`}
+        lead={summary}
         crumbs={crumbs}
         motif={motifFor(`${p.name} ${family.slug}`)}
+        photo={productPhotos[p.code]}
       >
         <div className="flex flex-wrap items-center gap-3">
           {productTools.map((t) => (
@@ -85,27 +118,52 @@ export default async function ProductPage({
             <HelpCircle className="h-4 w-4" /> Ask an Engineer
           </Link>
         </div>
+        <ShareLinks path={`/products/${family.slug}/${p.slug}`} title={p.name} />
       </PageHeader>
 
-      <div className="container-page grid gap-12 py-14 lg:grid-cols-[1fr_18rem]">
+      <div className="container-page grid grid-cols-1 gap-12 py-14 lg:grid-cols-[minmax(0,1fr)_18rem]">
         <div className="space-y-14">
           {/* Engineering context (§27) */}
           <section>
             <h2 className="text-xl font-semibold text-fg">Engineering context</h2>
             <dl className="mt-5 divide-y divide-border rounded-lg border border-border bg-surface">
               {[
-                { q: "What is it?", a: `${p.name} — ${family.blurb}` },
+                { q: "What is it?", a: p.about ? p.about : guides[0] && groups.length > 0 ? guides[0].intro : family.blurb },
                 { q: "Where is it used?", a: `Commonly used in ${family.applications.map((a) => a.replace(/-/g, " ")).join(", ")}.` },
                 { q: "What specifications matter?", a: "Type/size, material, load or motion parameters, tolerance and finish as applicable. Full dimensions, materials and variants are in the product catalogue below." },
                 { q: "What does JIDOKA need to quote it?", a: "The variant/size and quantity, plus your application. Send a drawing, photo or part number if you have one — we'll fill any gaps." },
               ].map((row) => (
-                <div key={row.q} className="grid gap-1 p-5 sm:grid-cols-[14rem_1fr]">
+                <div key={row.q} className="grid grid-cols-1 gap-1 p-5 sm:grid-cols-[14rem_1fr]">
                   <dt className="text-sm font-medium text-fg">{row.q}</dt>
                   <dd className="text-sm leading-relaxed text-fg-subtle">{row.a}</dd>
                 </div>
               ))}
             </dl>
           </section>
+
+          {parts.length > 0 && (
+            <section>
+              <h2 className="text-xl font-semibold text-fg">Choose a category</h2>
+              <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {parts.map((x) => (
+                  <Link key={x.code} href={`/products/${family.slug}/${x.slug}`} className="group rounded-lg border border-border bg-surface p-4 shadow-card transition-colors hover:border-accent/40">
+                    <h3 className="text-sm font-semibold text-fg group-hover:text-accent">{x.name}</h3>
+                    <p className="mt-1 text-xs text-muted">{x.groups.length > 1 ? x.groups.map((g) => g.name).join(", ") : `${x.groups[0].items.length} types with order codes`}</p>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* Everything printed in this catalogue, as searchable text */}
+          {groups.length > 0 && (
+            <section>
+              <OpenTargetGroup />
+              <h2 className="text-xl font-semibold text-fg">{parts.length > 0 ? "Also in this catalogue" : "Types and part numbers in this catalogue"}</h2>
+              <p className="mt-1 text-sm text-muted">Open a group to see each type with its order codes.</p>
+              <CatalogueGroups groups={groups} />
+            </section>
+          )}
 
           {/* Interactive configurator (where one exists for this product) */}
           {productTools.map((t) => (
@@ -172,7 +230,7 @@ export default async function ProductPage({
               <h2 className="flex items-center gap-2 text-xl font-semibold text-fg">
                 <Package className="h-5 w-5 text-accent" /> Related products
               </h2>
-              <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {related.map((r) => (
                   <Link
                     key={r.code}
@@ -193,7 +251,7 @@ export default async function ProductPage({
               <h2 className="flex items-center gap-2 text-xl font-semibold text-fg">
                 <Link2 className="h-5 w-5 text-accent" /> Commonly used with
               </h2>
-              <div className="mt-5 grid gap-3 sm:grid-cols-3">
+              <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
                 {relFamilies.map((r) => (
                   <Link key={r.id} href={`/products/${r.slug}`} className="group rounded-lg border border-border bg-surface p-4 shadow-card transition-colors hover:border-accent/40">
                     <p className="text-sm font-medium text-fg group-hover:text-accent">{r.name}</p>
@@ -219,6 +277,18 @@ export default async function ProductPage({
               </Link>
             </div>
           </div>
+          {guides.length > 0 && (
+            <div className="rounded-xl border border-border bg-surface p-5 shadow-card">
+              <h3 className="text-sm font-semibold text-fg">Selection guides</h3>
+              <ul className="mt-2">
+                {guides.map((g) => (
+                  <li key={g.slug}>
+                    <Link href={`/components/${g.slug}`} className="inline-block py-1 text-sm text-accent hover:underline">{g.term}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           {p.catalogueFile && (
             <div className="rounded-xl border border-border bg-surface p-5 shadow-card">
               <h3 className="flex items-center gap-2 text-sm font-semibold text-fg"><FileText className="h-4 w-4 text-accent" /> Catalogue</h3>

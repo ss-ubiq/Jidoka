@@ -18,13 +18,15 @@ const mono = JetBrains_Mono({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-mono-jetbrains",
+  // Small labels only; not worth delaying the headline for.
+  preload: false,
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — ${site.tagline}`,
-    template: `%s — ${site.name}`,
+    default: "Industrial Components India – Gears, Bearings, Belts | JIDOKA",
+    template: `%s | ${site.name} India`,
   },
   description: site.description,
   applicationName: site.name,
@@ -53,10 +55,11 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: site.name,
-    title: `${site.name} — ${site.tagline}`,
-    description: site.description,
-    url: site.url,
+    locale: "en_IN",
+    // No title or description here: Next.js then uses each page's own, so a shared link
+    // shows the page it points to. The picture comes from opengraph-image.tsx.
   },
+  twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true },
 };
 

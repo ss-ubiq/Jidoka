@@ -1,7 +1,21 @@
+import { readFileSync } from "node:fs";
 import { describe, it, expect } from "vitest";
 import { asOne, asOneCategories, asOneQuoteHref, searchAsOne } from "@/data/asOne";
+import { clunt } from "@/data/clunt";
+import { familyById } from "@/data/families";
 import { mainNav } from "@/lib/site";
 import sitemap from "@/app/sitemap";
+
+describe("brand claims match the letters JIDOKA holds", () => {
+  it("does not call JIDOKA an authorized AS ONE supplier", () => {
+    const copy = JSON.stringify(asOne) + readFileSync("app/as-one/page.tsx", "utf8");
+    expect(copy).not.toMatch(/authori[sz]ed/i);
+  });
+
+  it("points CLUNT at a real product family", () => {
+    expect(familyById.has(clunt.familyId)).toBe(true);
+  });
+});
 
 describe("AS ONE range", () => {
   it("has unique category codes and names", () => {

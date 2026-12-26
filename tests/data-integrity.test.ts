@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { describe, it, expect } from "vitest";
@@ -27,12 +27,12 @@ function duplicates(values: string[]): string[] {
 
 describe("catalogue size contract", () => {
   // Hardcoded on purpose: an accidental deletion in a data file should fail loudly.
-  it("has 12 families, 72 subfamilies, 52 products and 50 configurator sections", () => {
+  it("has 12 families, 77 subfamilies, 55 products and 50 configurator sections", () => {
     expect(families).toHaveLength(12);
-    expect(families.flatMap((f) => f.subfamilies)).toHaveLength(72);
-    expect(catalogueProducts).toHaveLength(52);
+    expect(families.flatMap((f) => f.subfamilies)).toHaveLength(77);
+    expect(catalogueProducts).toHaveLength(55);
     expect(catalogueSections).toHaveLength(50);
-    expect(redirects).toHaveLength(30);
+    expect(redirects).toHaveLength(34);
   });
 });
 
@@ -80,7 +80,10 @@ describe("products", () => {
     }
   });
 
-  it("points every catalogue PDF (and supplement) at a file that exists in /public", () => {
+  // The 2 GB of PDFs are not in git, so a fresh checkout (GitHub CI) has none to check.
+  const pdfDir = path.join(repoRoot, "public/catalogues");
+  const hasPdfs = existsSync(pdfDir) && readdirSync(pdfDir).some((f) => f.endsWith(".pdf"));
+  it.skipIf(!hasPdfs)("points every catalogue PDF (and supplement) at a file that exists in /public", () => {
     for (const p of catalogueProducts) {
       const docs = [p.catalogueFile!, ...(p.extraDocs ?? []).map((d) => d.file)];
       for (const file of docs) {

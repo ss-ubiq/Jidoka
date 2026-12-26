@@ -7,7 +7,7 @@ import { keywordPages } from "@/data/keywords";
 import { tools } from "@/data/tools";
 export default function sitemap(): MetadataRoute.Sitemap {
   const u = (p: string) => `${site.url}${p}`;
-  const staticPaths = ["/", "/products", "/as-one", "/solutions", "/applications", "/industries", "/engineering", "/resources", "/resources/catalogues", "/about", "/contact", "/request-a-quote", "/send-requirement", "/engineering-desk", "/engineering/find-an-alternative", "/engineering/submit-bom", "/engineering/custom-component"];
+  const staticPaths = ["/", "/products", "/as-one", "/clunt", "/noida-delhi-ncr", "/solutions", "/applications", "/industries", "/engineering", "/resources", "/resources/catalogues", "/about", "/contact", "/request-a-quote", "/send-requirement", "/engineering-desk", "/engineering/find-an-alternative", "/engineering/submit-bom", "/engineering/custom-component"];
   return [
     ...staticPaths.map((p) => ({ url: u(p), changeFrequency: "weekly" as const, priority: p === "/" ? 1 : 0.7 })),
     ...families.map((f) => ({ url: u(`/products/${f.slug}`), changeFrequency: "weekly" as const, priority: 0.8 })),

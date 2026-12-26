@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { FormPage } from "@/components/forms/FormPage";
-export const metadata: Metadata = { title: "Request a Custom Component", description: "Send a drawing, CAD, PDF or image with material, dimensions, tolerance, finish and quantity. JIDOKA's engineering team reviews custom and made-to-drawing components." };
+export const metadata: Metadata = { alternates: { canonical: "/engineering/custom-component" }, title: "Request a Custom Component", description: "Send a drawing, CAD file or photo with material, dimensions, tolerance and quantity. JIDOKA reviews it and quotes for a custom component." };
 export default function Page() {
   return (
     <FormPage

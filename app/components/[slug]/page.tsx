@@ -4,12 +4,17 @@ import { notFound } from "next/navigation";
 import { ArrowRight, CheckCircle2, HelpCircle, Layers, Link2, SlidersHorizontal } from "lucide-react";
 import { toolsByKeyword } from "@/data/tools";
 import { PageHeader } from "@/components/site/PageHeader";
+import { ShareLinks } from "@/components/site/ShareLinks";
 import { motifFor } from "@/components/site/HeaderVisual";
 import { CtaBand } from "@/components/site/CtaBand";
 import { JsonLd } from "@/components/site/JsonLd";
-import { faqLd, breadcrumbLd } from "@/lib/jsonld";
+import { faqLd } from "@/lib/jsonld";
 import { keywordPages, keywordBySlug } from "@/data/keywords";
 import { familyById } from "@/lib/catalog";
+import { keywordExtras } from "@/data/keywordExtras";
+import { groupsForSlices } from "@/lib/catalogueItems";
+import { metaText } from "@/lib/utils";
+import { CatalogueGroups } from "@/components/products/CatalogueGroups";
 
 export function generateStaticParams() {
   return keywordPages.map((k) => ({ slug: k.slug }));
@@ -21,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!k) return {};
   return {
     title: k.searchTitle,
-    description: k.metaDescription,
+    description: metaText(k.metaDescription),
     keywords: k.keywords,
     alternates: { canonical: `/components/${k.slug}` },
   };
@@ -39,10 +44,12 @@ export default async function KeywordPage({ params }: { params: Promise<{ slug: 
     { label: k.term },
   ];
   const refLabel = k.term;
+  const extras = keywordExtras[k.slug];
+  const groups = groupsForSlices(extras?.catalogue ?? []);
 
   return (
     <>
-      <JsonLd data={[faqLd(k.faqs), breadcrumbLd(crumbs)]} />
+      <JsonLd data={[faqLd(k.faqs)]} />
       <PageHeader eyebrow="Component Guide" title={k.term} lead={k.intro} crumbs={crumbs} motif={motifFor(k.slug)}>
         <div className="flex flex-wrap items-center gap-3">
           <Link
@@ -57,14 +64,18 @@ export default async function KeywordPage({ params }: { params: Promise<{ slug: 
             </Link>
           )}
         </div>
+        <ShareLinks path={`/components/${k.slug}`} title={k.term} />
       </PageHeader>
 
-      <div className="container-page grid gap-12 py-14 lg:grid-cols-[1fr_18rem]">
+      <div className="container-page grid grid-cols-1 gap-12 py-14 lg:grid-cols-[minmax(0,1fr)_18rem]">
         <div className="space-y-14">
           {/* What is it */}
           <section>
             <h2 className="text-xl font-semibold text-fg">What are {k.term.toLowerCase()}?</h2>
             <p className="mt-4 max-w-3xl leading-relaxed text-fg-subtle">{k.whatIs}</p>
+            {extras?.alsoCalled && (
+              <p className="mt-3 text-sm text-muted">Also called: {extras.alsoCalled.join(", ")}.</p>
+            )}
             {k.materials && (
               <div className="mt-5 rounded-lg border border-border bg-surface p-5">
                 <p className="font-mono text-xs uppercase tracking-wider text-muted">Typical materials</p>
@@ -78,7 +89,7 @@ export default async function KeywordPage({ params }: { params: Promise<{ slug: 
             <h2 className="flex items-center gap-2 text-xl font-semibold text-fg">
               <Layers className="h-5 w-5 text-accent" /> Types of {k.term.toLowerCase()}
             </h2>
-            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {k.types.map((t) => (
                 <div key={t.name} className="rounded-lg border border-border bg-surface p-5 shadow-card">
                   <h3 className="text-sm font-semibold text-fg">{t.name}</h3>
@@ -87,6 +98,15 @@ export default async function KeywordPage({ params }: { params: Promise<{ slug: 
               ))}
             </div>
           </section>
+
+          {/* What the catalogues contain */}
+          {groups.length > 0 && (
+            <section>
+              <h2 className="text-xl font-semibold text-fg">{k.term} in our catalogues</h2>
+              <p className="mt-1 text-sm text-muted">Types and order codes you can ask us to quote.</p>
+              <CatalogueGroups groups={groups} linkItems />
+            </section>
+          )}
 
           {/* Selection */}
           <section>
@@ -127,7 +147,7 @@ export default async function KeywordPage({ params }: { params: Promise<{ slug: 
               <h2 className="flex items-center gap-2 text-xl font-semibold text-fg">
                 <Link2 className="h-5 w-5 text-accent" /> Related components
               </h2>
-              <div className="mt-5 grid gap-3 sm:grid-cols-3">
+              <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
                 {related.map((r) => r && (
                   <Link key={r.slug} href={`/components/${r.slug}`} className="group rounded-lg border border-border bg-surface p-4 shadow-card transition-colors hover:border-accent/40">
                     <p className="text-sm font-medium text-fg group-hover:text-accent">{r.term}</p>

@@ -72,6 +72,10 @@ const config: Config = {
           from: { opacity: "0", transform: "translateY(8px)" },
           to: { opacity: "1", transform: "translateY(0)" },
         },
+        "page-in": {
+          from: { opacity: "0.35", transform: "translateY(8px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
         "fade-in-fast": {
           from: { opacity: "0" },
           to: { opacity: "1" },
@@ -81,8 +85,8 @@ const config: Config = {
           to: { opacity: "1", transform: "scale(1) translateY(0)" },
         },
         "hero-rise": {
-          from: { opacity: "0", transform: "translateY(26px)", filter: "blur(6px)" },
-          to: { opacity: "1", transform: "translateY(0)", filter: "blur(0)" },
+          from: { opacity: "0.35", transform: "translateY(26px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
         },
         marquee: {
           from: { transform: "translateX(0)" },
@@ -103,6 +107,7 @@ const config: Config = {
       },
       animation: {
         "fade-in": "fade-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both",
+        "page-in": "page-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both",
         "fade-in-fast": "fade-in-fast 0.3s ease both",
         "scale-in": "scale-in 0.2s cubic-bezier(0.16, 1, 0.3, 1) both",
         "hero-rise": "hero-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both",

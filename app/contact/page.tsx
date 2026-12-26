@@ -4,8 +4,8 @@ import Link from "next/link";
 import { PageHeader } from "@/components/site/PageHeader";
 import { site, telHref } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Contact JIDOKA",
+export const metadata: Metadata = { alternates: { canonical: "/contact" },
+  title: "Contact JIDOKA, Noida – Phone & WhatsApp",
   description:
     "Contact JIDOKA for quotations, technical enquiries, alternatives, BOM review and custom components. Office in Sector 132, Noida.",
 };
@@ -20,7 +20,7 @@ export default function Page() {
         lead="Reach us directly, start a structured technical enquiry, or visit our office in Noida."
         crumbs={[{ label: "Home", href: "/" }, { label: "Contact" }]}
       />
-      <div className="container-page grid gap-8 py-14 lg:grid-cols-2">
+      <div className="container-page grid grid-cols-1 gap-8 py-14 lg:grid-cols-2">
         {/* Direct + address */}
         <div className="rounded-xl border border-border bg-surface p-7 shadow-card">
           <h2 className="text-lg font-semibold text-fg">Direct</h2>
@@ -64,6 +64,7 @@ export default function Page() {
         <div className="rounded-xl border border-border bg-surface p-7 shadow-card">
           <h2 className="text-lg font-semibold text-fg">Start an enquiry</h2>
           <p className="mt-2 text-sm text-fg-subtle">Pick the path that fits — each one reaches the engineering team.</p>
+          <Link href="/noida-delhi-ncr" className="mt-2 inline-block text-sm font-medium text-accent hover:underline">Buying from Noida or Delhi NCR?</Link>
           <div className="mt-5 flex flex-col gap-2">
             {[
               { label: "Request a Quote", href: "/request-a-quote" },

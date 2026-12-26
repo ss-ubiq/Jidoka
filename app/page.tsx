@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -23,6 +24,12 @@ import { Carousel } from "@/components/ui/Carousel";
 import { LinkButton } from "@/components/ui/Button";
 import { familiesByDemand } from "@/data/families";
 import { asOne, asOneCategories } from "@/data/asOne";
+import { clunt } from "@/data/clunt";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  description: "Gears, bearings, timing belts, springs, LM guides, aluminium profile and mould parts from JIDOKA, Noida. Send a part number, photo or drawing for a price.",
+};
 
 const discoveryPaths = [
   {
@@ -100,7 +107,7 @@ export default function HomePage() {
           className="pointer-events-none absolute -bottom-32 -left-24 h-[24rem] w-[24rem] rounded-full bg-heat/[0.06] blur-3xl"
         />
         <div className="container-page relative py-20 sm:py-24 lg:py-28">
-          <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_minmax(0,30rem)]">
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.15fr_minmax(0,30rem)]">
             <div className="max-w-3xl">
               <div className="animate-hero-rise" style={rise(0)}>
                 <Eyebrow>Industrial Components · Engineering Solutions</Eyebrow>
@@ -187,7 +194,7 @@ export default function HomePage() {
             lead="Start from the product, the thing you're building, your industry — or just tell us your requirement."
           />
         </Reveal>
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {discoveryPaths.map((p, i) => (
             <Reveal key={p.title} delay={i * 80} className="h-full">
               <TiltCard>
@@ -262,6 +269,18 @@ export default function HomePage() {
         </Reveal>
       </Section>
 
+      {/* ===================== CLUNT ===================== */}
+      <Section className="border-b border-border">
+        <Reveal>
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <SectionHeading eyebrow={clunt.status} title="CLUNT bearings and accessories" lead={clunt.summary} />
+            <LinkButton href={clunt.href} variant="secondary" className="shrink-0">
+              About CLUNT bearings <ArrowRight className="h-4 w-4" />
+            </LinkButton>
+          </div>
+        </Reveal>
+      </Section>
+
       {/* ===================== AS ONE ===================== */}
       <Section className="border-b border-border">
         <Reveal>
@@ -269,7 +288,7 @@ export default function HomePage() {
             <SectionHeading
               eyebrow={asOne.status}
               title="Laboratory, measuring and factory products from Japan"
-              lead="JIDOKA is an authorized supplier of AS ONE Corporation. Send an AS ONE item code or describe what you need, and we'll quote it."
+              lead="JIDOKA imports and resells AS ONE Corporation products in India. Send an AS ONE item code or describe what you need, and we'll quote it."
             />
             <LinkButton href={asOne.href} variant="secondary" className="shrink-0">
               Explore the AS ONE range <ArrowRight className="h-4 w-4" />
@@ -295,7 +314,7 @@ export default function HomePage() {
           />
         </Reveal>
         <Reveal delay={120}>
-          <div className="mt-10 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
             {solutions.map((s) => (
               <Link
                 key={s.title}
@@ -328,7 +347,7 @@ export default function HomePage() {
           aria-hidden
           className="pointer-events-none absolute -right-24 top-1/2 h-[26rem] w-[26rem] -translate-y-1/2 animate-pulse-soft rounded-full bg-accent/15 blur-3xl"
         />
-        <div className="relative grid items-center gap-10 lg:grid-cols-[1.3fr_1fr]">
+        <div className="relative grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.3fr_1fr]">
           <Reveal variant="left">
             <Eyebrow className="text-accent">JIDOKA Engineering Desk</Eyebrow>
             <h2 className="heading-shimmer mt-5 text-heading-lg font-semibold text-bg">
@@ -381,7 +400,7 @@ export default function HomePage() {
             lead="We help industrial companies find, specify, source and discuss components — with the technical understanding that turns a part number into the right decision."
           />
         </Reveal>
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {whyJidoka.map((w, i) => (
             <Reveal key={w.title} delay={i * 80} className="h-full">
               <TiltCard max={5}>
@@ -412,7 +431,7 @@ export default function HomePage() {
             </LinkButton>
           </div>
         </Reveal>
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {resources.map((r, i) => (
             <Reveal key={r.title} delay={i * 80} className="h-full">
               <TiltCard max={5}>

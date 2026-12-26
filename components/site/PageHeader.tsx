@@ -1,6 +1,10 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { Eyebrow } from "@/components/ui/Primitives";
+import { JsonLd } from "@/components/site/JsonLd";
+import { breadcrumbLd } from "@/lib/jsonld";
+import type { ProductPhoto } from "@/data/productPhotos";
 import { HeaderVisual, type HeaderMotif } from "@/components/site/HeaderVisual";
 
 export type Crumb = { label: string; href?: string };
@@ -15,6 +19,7 @@ export function PageHeader({
   crumbs,
   children,
   motif = "gear",
+  photo,
 }: {
   eyebrow?: string;
   title: string;
@@ -23,9 +28,12 @@ export function PageHeader({
   children?: React.ReactNode;
   /** Animated blueprint motif on the right; "none" hides it. */
   motif?: HeaderMotif | "none";
+  /** A real product photo takes the drawing's place, and shows on phones too. */
+  photo?: ProductPhoto;
 }) {
   return (
     <header className="relative overflow-hidden border-b border-border bg-surface-2/40">
+      {crumbs && crumbs.length > 0 && <JsonLd data={[breadcrumbLd(crumbs)]} />}
       {/* Drifting engineering grid — every page shares the blueprint character */}
       <div
         aria-hidden
@@ -73,7 +81,7 @@ export function PageHeader({
           className={
             motif === "none"
               ? undefined
-              : "grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,19rem)]"
+              : "grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,19rem)]"
           }
         >
           <div>
@@ -98,7 +106,9 @@ export function PageHeader({
               </div>
             )}
           </div>
-          {motif !== "none" && (
+          {photo ? (
+            <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} priority sizes="(min-width: 1024px) 19rem, 100vw" className="h-auto w-full rounded-xl border border-border bg-white object-contain" />
+          ) : motif !== "none" && (
             <div className="hidden animate-hero-rise justify-self-end lg:block" style={rise(2)}>
               <HeaderVisual motif={motif} />
             </div>

@@ -3,7 +3,7 @@ import { Mail, Phone, MessageCircle, ArrowRight, MapPin, Navigation } from "luci
 import { Logo } from "./Logo";
 import { site, telHref } from "@/lib/site";
 import { families } from "@/data/families";
-import { keywordPages } from "@/data/keywords";
+import { keywordBySlug } from "@/data/keywords";
 
 const columns: { title: string; links: { label: string; href: string }[] }[] = [
   {
@@ -11,12 +11,17 @@ const columns: { title: string; links: { label: string; href: string }[] }[] = [
     links: [
       ...families.slice(0, 6).map((f) => ({ label: f.name, href: `/products/${f.slug}` })),
       { label: "AS ONE Range", href: "/as-one" },
+      { label: "CLUNT Bearings", href: "/clunt" },
+      { label: "Noida & Delhi NCR", href: "/noida-delhi-ncr" },
     ],
   },
   {
     title: "Popular Components",
     links: [
-      ...keywordPages.slice(0, 5).map((k) => ({ label: k.term, href: `/components/${k.slug}` })),
+      ...["gears", "ball-bearings", "timing-belts-and-pulleys", "coil-springs", "ejector-pins", "ball-screws", "toggle-clamps"].map((slug) => ({
+        label: keywordBySlug.get(slug)!.term,
+        href: `/components/${slug}`,
+      })),
       { label: "All component guides", href: "/components" },
     ],
   },
@@ -67,7 +72,7 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="container-page grid gap-10 py-14 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-[1.3fr_repeat(4,1fr)]">
+      <div className="container-page grid grid-cols-1 gap-10 py-14 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-[1.3fr_repeat(4,1fr)]">
         <div className="space-y-4">
           <Logo />
           <p className="max-w-xs text-sm leading-relaxed text-fg-subtle">{site.description}</p>

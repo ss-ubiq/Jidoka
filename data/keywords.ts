@@ -10,6 +10,9 @@
  * certifications (§3). Every page converts to RFQ (§67).
  */
 
+import { cataloguePages } from "./keywordsCatalogue";
+import { everydayPages } from "./keywordsEveryday";
+
 export type KeywordFaq = { q: string; a: string };
 export type KeywordType = { name: string; desc: string };
 
@@ -29,11 +32,11 @@ export type KeywordPage = {
   related: string[]; // slugs of related keyword pages
 };
 
-export const keywordPages: KeywordPage[] = [
+const demandPages: KeywordPage[] = [
   {
     slug: "ejector-pins",
     term: "Ejector Pins",
-    searchTitle: "Ejector Pins — SKD61 & SKH51 Ejector Pin Supplier India",
+    searchTitle: "Ejector Pin – SKD61 & SKH51",
     metaDescription:
       "Straight, precision and rectangular ejector pins in SKD61 and SKH51 for plastic moulds and die casting. Request a quote from JIDOKA — ejector pin supplier for tool rooms across India.",
     keywords: ["ejector pins", "ejector pin supplier India", "SKD61 ejector pins", "SKH51 ejector pins", "straight ejector pins", "precision ejector pins", "mould ejector pins", "ejector pin price"],
@@ -69,7 +72,7 @@ export const keywordPages: KeywordPage[] = [
   {
     slug: "punches",
     term: "Punches",
-    searchTitle: "Punches — Precision Press Tool Punches Supplier India",
+    searchTitle: "Punch – Press Tool & Die Punches",
     metaDescription:
       "Precision punches for press tools and dies — straight, jector, center-hole and coated punches. Send your specification or drawing to JIDOKA for a quotation.",
     keywords: ["punches", "press tool punches", "jector punches", "punch supplier India", "TiCN coated punches", "piercing punches", "die punches"],
@@ -104,7 +107,7 @@ export const keywordPages: KeywordPage[] = [
   {
     slug: "button-dies",
     term: "Button Dies",
-    searchTitle: "Button Dies — Die Buttons & Dowel-Slot Dies Supplier India",
+    searchTitle: "Button Die – Die Buttons for Press Tools",
     metaDescription:
       "Button dies (die buttons) including dowel-slot and headed types for press tools. Pair with precision punches. Request a quotation from JIDOKA.",
     keywords: ["button dies", "die buttons", "dowel slot button dies", "press tool die buttons", "die button supplier India"],
@@ -136,7 +139,7 @@ export const keywordPages: KeywordPage[] = [
   {
     slug: "locating-pins",
     term: "Locating Pins",
-    searchTitle: "Locating Pins for Jigs & Fixtures — Supplier India",
+    searchTitle: "Locating Pin – Pins for Jigs & Fixtures",
     metaDescription:
       "Locating pins for jigs and fixtures — round and diamond, shouldered and tapered types in hardened steel. Request a quote from JIDOKA.",
     keywords: ["locating pins", "locating pins for jigs", "diamond locating pins", "fixture locating pins", "locating pin supplier India"],
@@ -167,7 +170,7 @@ export const keywordPages: KeywordPage[] = [
   {
     slug: "leader-pins",
     term: "Leader Pins",
-    searchTitle: "Leader Pins & Guide Pillars for Die Sets — Supplier India",
+    searchTitle: "Leader Pin & Guide Pillar for Die Sets",
     metaDescription:
       "Leader pins (guide pillars) and matching bushes for press die sets and mould bases — hardened, ground alignment components. Get a quotation from JIDOKA.",
     keywords: ["leader pins", "guide pillars", "die set guide pins", "mould guide pillar", "leader pin supplier India"],
@@ -198,7 +201,7 @@ export const keywordPages: KeywordPage[] = [
   {
     slug: "guide-pins-and-bushes",
     term: "Guide Pins & Guide Bushes",
-    searchTitle: "Guide Pins & Guide Bushes for Moulds — Supplier India",
+    searchTitle: "Guide Pin & Guide Bush – Types",
     metaDescription:
       "Mould guide pins and guide bushes — straight and shouldered types, plain and oil-groove bushes. Matched alignment components from JIDOKA. Request a quote.",
     keywords: ["guide pins", "guide bushes", "mould guide pin", "guide bush supplier India", "guide pillar and bush"],
@@ -229,7 +232,7 @@ export const keywordPages: KeywordPage[] = [
   {
     slug: "coil-springs",
     term: "Coil Springs",
-    searchTitle: "Coil Springs — Regular Load Compression Springs Supplier India",
+    searchTitle: "Spring – Coil, Compression & Tension Springs",
     metaDescription:
       "Coil compression springs across light to heavy load classes for moulds, dies, fixtures and machines. Colour-coded load ratings. Request a quote from JIDOKA.",
     keywords: ["coil springs", "compression springs", "regular load coil springs", "coil spring supplier India", "mould springs"],
@@ -260,7 +263,7 @@ export const keywordPages: KeywordPage[] = [
   {
     slug: "die-springs",
     term: "Die Springs",
-    searchTitle: "Die Springs — Rectangular Wire Press Die Springs Supplier India",
+    searchTitle: "Die Spring – Load Colours, Sizes & Price Enquiry",
     metaDescription:
       "Rectangular-wire die springs in standard colour-coded load ratings for press tools and moulds. Long-life force components from JIDOKA. Request a quote.",
     keywords: ["die springs", "rectangular wire springs", "press die springs", "die spring supplier India", "colour coded die springs"],
@@ -290,7 +293,7 @@ export const keywordPages: KeywordPage[] = [
   {
     slug: "gas-springs",
     term: "Gas Springs",
-    searchTitle: "Gas Springs for Press Tools & Moulds — Supplier India",
+    searchTitle: "Gas Spring – Types, Selection & Price Enquiry",
     metaDescription:
       "Nitrogen gas springs delivering high, near-constant force from the first millimetre of stroke — for forming, stripping and clamping in dies. Request a quote from JIDOKA.",
     keywords: ["gas springs", "nitrogen gas springs", "die gas springs", "gas spring supplier India", "gas springs for press tools"],
@@ -319,7 +322,7 @@ export const keywordPages: KeywordPage[] = [
   {
     slug: "oil-free-bushings",
     term: "Oil-Free Bushings",
-    searchTitle: "Oil-Free Bushings & Self-Lubricating Bushes — Supplier India",
+    searchTitle: "Bush – Oil-Free, Graphite & Self-Lubricating",
     metaDescription:
       "Maintenance-free oil-free bushings with embedded solid lubricant — for guide pillars, slides and pivots where oiling is impossible. Request a quote from JIDOKA.",
     keywords: ["oil free bushings", "self lubricating bushings", "graphite bushings", "oilless bushes", "oil free bushing supplier India", "slide plates"],
@@ -350,7 +353,7 @@ export const keywordPages: KeywordPage[] = [
   {
     slug: "linear-shafts",
     term: "Linear Shafts",
-    searchTitle: "Linear Shafts — Hardened Ground Precision Shafts Supplier India",
+    searchTitle: "Linear Shaft – Hardened Guide Rods",
     metaDescription:
       "Induction-hardened, precision-ground linear shafts for linear bearings and guide applications — standard and custom-machined ends. Request a quote from JIDOKA.",
     keywords: ["linear shafts", "precision shafts", "hardened ground shafts", "linear shaft supplier India", "guide shafts"],
@@ -381,7 +384,7 @@ export const keywordPages: KeywordPage[] = [
   {
     slug: "linear-bearings",
     term: "Linear Bearings",
-    searchTitle: "Linear Bearings & Linear Bushings — Supplier India",
+    searchTitle: "Linear Bearing – LM Bearings & Bushings",
     metaDescription:
       "Linear ball bearings and bushings — standard, clearance-adjustable, open and flanged types with matching shafts. Request a quote from JIDOKA.",
     keywords: ["linear bearings", "linear bushings", "linear ball bearings", "LM bearings", "linear bearing supplier India"],
@@ -411,7 +414,7 @@ export const keywordPages: KeywordPage[] = [
   {
     slug: "linear-guide-rails",
     term: "Linear Guide Rails",
-    searchTitle: "Linear Guide Rails & Carriages (Profile Rails) — Supplier India",
+    searchTitle: "LM Guide – Linear Guide Rail & Block",
     metaDescription:
       "Profile linear guide rails with recirculating-ball carriages — high rigidity and accuracy for machine axes and automation. Request a quote from JIDOKA.",
     keywords: ["linear guide rails", "linear guides", "profile rails", "LM guide", "linear guideway supplier India", "linear rail and block"],
@@ -441,10 +444,10 @@ export const keywordPages: KeywordPage[] = [
   {
     slug: "aluminium-profile",
     term: "Aluminium Profile",
-    searchTitle: "Aluminium Profile / Extrusion for Machine Frames — Supplier India",
+    searchTitle: "Aluminium Profile – T-Slot Extrusion",
     metaDescription:
       "T-slot aluminium profiles (extrusions) with brackets, connectors and accessories for machine frames, guards and workstations. Request a quote from JIDOKA.",
-    keywords: ["aluminium profile", "aluminium extrusion", "t slot aluminium profile", "aluminium profile supplier India", "machine frame aluminium", "40x40 aluminium profile"],
+    keywords: ["aluminium profile", "aluminium extrusion", "t slot aluminium profile", "aluminium profile supplier India", "machine frame aluminium", "40x40 aluminium profile", "20x20 aluminium profile", "30x30 aluminium profile", "40x80 aluminium profile", "50x50 aluminium profile", "60x60 aluminium profile"],
     intro:
       "T-slot aluminium profile turns frame building into assembly — cut, bolt, reconfigure — no welding, no painting.",
     whatIs:
@@ -472,19 +475,19 @@ export const keywordPages: KeywordPage[] = [
   {
     slug: "timing-belts-and-pulleys",
     term: "Timing Belts & Pulleys",
-    searchTitle: "Timing Belts & Timing Pulleys — Supplier India",
+    searchTitle: "Timing Belt – MXL, XL, T5, T10, S5M, S8M",
     metaDescription:
-      "Timing belts and matching pulleys — classical, T/AT and HTD profiles for synchronous power transmission and positioning drives. Request a quote from JIDOKA.",
-    keywords: ["timing belts", "timing pulleys", "HTD belts", "synchronous belts", "timing belt supplier India", "timing pulley supplier India"],
+      "Timing belts and matching pulleys in MXL, XL, L, H, T5, T10, S2M, S3M, S5M and S8M, plus open-end and long belts. Get a price from JIDOKA, India.",
+    keywords: ["timing belts", "timing pulleys", "timing belt price", "S5M belt", "T5 belt", "XL belt", "synchronous belts", "timing belt supplier India", "timing pulley supplier India"],
     intro:
       "Timing belts transmit torque tooth-by-tooth — no slip, no lubrication — making them the default for positioning drives and clean power transmission.",
     whatIs:
-      "A timing (synchronous) belt has moulded teeth that mesh with grooved pulleys, keeping driver and driven shafts in exact phase. Profiles (T, AT, HTD 3M/5M/8M, GT classes) trade tooth strength, backlash and quietness. Because there is no slip, they suit axis drives, conveyors and any drive where position matters.",
+      "A timing (synchronous) belt has moulded teeth that mesh with grooved pulleys, keeping driver and driven shafts in exact phase. Tooth profiles differ in strength, backlash and quietness, so the belt and pulley must share the same profile and pitch. Because there is no slip, they suit axis drives, conveyors and any drive where position matters.",
     types: [
-      { name: "T / AT profile belts", desc: "Trapezoidal metric profiles; AT adds a stronger tooth for stiffer drives." },
-      { name: "HTD (3M/5M/8M) belts", desc: "Curvilinear teeth carry higher torque smoothly." },
+      { name: "Trapezoidal belts", desc: "MXL, XL, L and H in inch pitch; T5 and T10 in metric pitch." },
+      { name: "High-torque belts", desc: "S2M, S3M, S5M and S8M with rounded teeth for higher load." },
       { name: "Open-length belting", desc: "Cut lengths for linear axes with clamped ends." },
-      { name: "Timing pulleys", desc: "Aluminium or steel, pilot-bore or taper-bush, with or without flanges." },
+      { name: "Timing pulleys", desc: "Aluminium or steel, including keyless types that clamp on a plain shaft." },
     ],
     selection: [
       "Profile and pitch from torque and speed.",
@@ -493,16 +496,16 @@ export const keywordPages: KeywordPage[] = [
       "Pulley material, bore and flange requirement; tensioning method.",
     ],
     faqs: [
-      { q: "What is the difference between HTD and T-profile timing belts?", a: "HTD's rounded (curvilinear) tooth engages more deeply and carries more torque for the same width; classical T profiles have more backlash but are widespread and economical. Positioning drives often use AT or GT-class profiles for stiffness." },
+      { q: "What is the difference between S-type and T-type timing belts?", a: "S-type belts such as S5M have rounded teeth that spread the load and carry more torque for the same width. T-type belts have straight-sided teeth, are widely used and economical, but have more backlash. The two do not run on each other's pulleys." },
       { q: "Can I get a matching belt and pulley set quoted together?", a: "Yes — send speed, torque or the existing part numbers and we quote belt and pulleys as a matched set, including bore machining where needed." },
     ],
     familyId: "power-transmission",
-    related: ["chain-and-sprockets", "linear-guide-rails", "aluminium-profile"],
+    related: ["timing-pulleys", "chain-and-sprockets", "conveyor-belts"],
   },
   {
     slug: "chain-and-sprockets",
     term: "Chain & Sprockets",
-    searchTitle: "Roller Chain & Sprockets — Supplier India",
+    searchTitle: "Chain & Sprocket – Roller Chain",
     metaDescription:
       "Roller chain and matching sprockets — simplex and duplex, standard pitches with pilot-bore and finished-bore sprockets. Request a quote from JIDOKA.",
     keywords: ["roller chain", "sprockets", "chain and sprocket supplier India", "duplex chain", "conveyor chain", "chain drive"],
@@ -532,7 +535,7 @@ export const keywordPages: KeywordPage[] = [
   {
     slug: "cooling-components",
     term: "Mould Cooling Components",
-    searchTitle: "Mould Cooling Components — Baffles, Plugs & Nipples Supplier India",
+    searchTitle: "Mould Cooling Parts – Baffles, Plugs & Nipples",
     metaDescription:
       "Mould cooling components — water baffles, spiral plugs, cooling nipples, plugs and O-rings for mould temperature control. Request a quote from JIDOKA.",
     keywords: ["mould cooling components", "cooling baffles", "water baffles", "cooling nipples", "mould cooling supplier India", "spiral baffle"],
@@ -562,7 +565,7 @@ export const keywordPages: KeywordPage[] = [
   {
     slug: "ejector-sleeves",
     term: "Ejector Sleeves",
-    searchTitle: "Ejector Sleeves — SKD61 Sleeve Ejectors Supplier India",
+    searchTitle: "Ejector Sleeve – Types, Sizes & Price Enquiry",
     metaDescription:
       "Ejector sleeves in SKD61 — hollow ejectors that run over core pins to release bosses and circular features. Request a quote from JIDOKA.",
     keywords: ["ejector sleeves", "sleeve ejectors", "SKD61 ejector sleeves", "mould ejector sleeve supplier India"],
@@ -592,7 +595,7 @@ export const keywordPages: KeywordPage[] = [
   {
     slug: "guide-posts",
     term: "Guide Post Sets",
-    searchTitle: "Guide Post Sets for Press Dies — Plain & Ball-Cage Supplier India",
+    searchTitle: "Guide Post – Plain & Ball-Cage Sets for Press Dies",
     metaDescription:
       "Plain and ball-cage guide post sets for press die sets — posts, bushes and cages as matched assemblies. High-demand die components from JIDOKA. Request a quote.",
     keywords: ["guide post sets", "guide posts", "die set guide posts", "ball cage guide posts", "guide post supplier India"],
@@ -622,7 +625,7 @@ export const keywordPages: KeywordPage[] = [
   {
     slug: "core-pins",
     term: "Core Pins",
-    searchTitle: "Core Pins for Moulds — Straight Core Pins Supplier India",
+    searchTitle: "Core Pin – Mould Core Pins, Sizes & Price Enquiry",
     metaDescription:
       "Straight core pins in SKD61 and SKH51 for plastic moulds — form holes and bosses, run with ejector sleeves. Request a quote from JIDOKA.",
     keywords: ["core pins", "mould core pins", "straight core pins", "core pin supplier India"],
@@ -651,7 +654,7 @@ export const keywordPages: KeywordPage[] = [
   {
     slug: "o-rings-and-seals",
     term: "O-Rings & Seals",
-    searchTitle: "O-Rings & Industrial Seals — NBR, FKM/Viton Supplier India",
+    searchTitle: "O-Ring & Seal – NBR, Viton, Sizes & Price Enquiry",
     metaDescription:
       "O-rings and industrial seals in NBR, FKM (Viton) and silicone — standard sizes for moulds, machines, pneumatics and hydraulics. Request a quote from JIDOKA.",
     keywords: ["o-rings", "oil seals", "NBR o-rings", "viton o-rings", "o-ring supplier India", "industrial seals"],
@@ -681,7 +684,7 @@ export const keywordPages: KeywordPage[] = [
   {
     slug: "plungers",
     term: "Plungers",
-    searchTitle: "Spring Plungers & Ball Plungers — Supplier India",
+    searchTitle: "Plunger – Spring, Ball & Index Plungers",
     metaDescription:
       "Spring plungers, ball plungers and index plungers for positioning, detents and holding in jigs, fixtures and machines. Request a quote from JIDOKA.",
     keywords: ["spring plungers", "ball plungers", "index plungers", "plunger supplier India", "detent plungers"],
@@ -710,7 +713,7 @@ export const keywordPages: KeywordPage[] = [
   {
     slug: "shoulder-bolts",
     term: "Shoulder Bolts & Stripper Bolts",
-    searchTitle: "Shoulder Bolts & Stripper Bolts (MSB) — Supplier India",
+    searchTitle: "Shoulder Bolt, Stripper Bolt & Screws",
     metaDescription:
       "Shoulder bolts, stripper bolts (MSB) and specialty bolts — precision shoulder diameters for pivots, guides and stripper plates. Request a quote from JIDOKA.",
     keywords: ["shoulder bolts", "stripper bolts", "MSB bolts", "shoulder screw supplier India", "stopper bolts", "specialty bolts"],
@@ -740,36 +743,36 @@ export const keywordPages: KeywordPage[] = [
   {
     slug: "washers-and-shims",
     term: "Washers & Shims",
-    searchTitle: "Washers, Shims & Shaft Collars — Supplier India",
+    searchTitle: "Washer & Shim – Metal, Resin & Precision",
     metaDescription:
-      "Precision washers, shim plates and shaft collars for spacing, adjustment and shaft retention in machines and tools. Request a quote from JIDOKA.",
-    keywords: ["washers", "shims", "shim plates", "shaft collars", "precision washers supplier India", "spacer shims"],
+      "Metal and resin washers, precision shim plates in rolls and shim rings for spacing and adjustment in machines. Get a price from JIDOKA, India.",
+    keywords: ["washers", "shims", "shim plates", "shim rings", "resin washers", "precision washers supplier India", "spacer shims"],
     intro:
       "Millimetres are set with washers and shims — the small parts that give an assembly its exact heights, gaps and preloads.",
     whatIs:
-      "Washers spread load and set spacing under fasteners; shims are precision-thickness plates used to adjust heights, alignments and clearances; shaft collars clamp onto shafts to retain bearings, set positions and act as stops. All are standard, dimension-driven parts ordered by size and thickness.",
+      "Washers spread load and set spacing under fasteners; shims are precision-thickness plates used to adjust heights, alignments and clearances, and shim rings do the same on a shaft or in a bore. All are standard, dimension-driven parts ordered by size and thickness.",
     types: [
-      { name: "Plain & hardened washers", desc: "Load spreading and spacing under bolt heads." },
-      { name: "Shim plates & shim stock", desc: "Ground thickness plates for height and alignment adjustment." },
-      { name: "Shaft collars (set-screw / clamp)", desc: "Position stops and bearing retention on shafts." },
-      { name: "Spacers & distance pieces", desc: "Tube and precision spacers for stack-ups." },
+      { name: "Metal washers", desc: "Standard and precision grades, with selectable thickness." },
+      { name: "Shim plates", desc: "Precision thin steel sold by the roll, cut to suit." },
+      { name: "Shim rings", desc: "Precision rings that take up end play on shafts and bearings." },
+      { name: "Resin washers", desc: "Round plastic washers that insulate and protect surfaces." },
     ],
     selection: [
       "Bore/OD and thickness (with tolerance where functional).",
       "Material and hardness — hardened where the joint is loaded.",
       "Shim thickness steps needed for the adjustment range.",
-      "Collar style: set-screw is compact, clamp type protects the shaft.",
+      "Resin where the washer must insulate or not mark the part.",
     ],
     faqs: [
-      { q: "What is the difference between set-screw and clamp shaft collars?", a: "A set-screw collar digs into the shaft — compact but marks it. A clamp collar grips by friction around the full circumference, holds better under shock, and can be repositioned without damaging the shaft." },
+      { q: "What is the difference between a washer and a shim?", a: "A washer spreads the load under a bolt or nut. A shim is thinner and made to a close thickness, so it is used to set an exact gap, height or alignment." },
     ],
     familyId: "machine-standard",
-    related: ["shoulder-bolts", "o-rings-and-seals", "linear-shafts"],
+    related: ["shoulder-bolts", "o-rings-and-seals", "shaft-collars"],
   },
   {
     slug: "shock-absorbers-and-dampers",
     term: "Shock Absorbers & Dampers",
-    searchTitle: "Industrial Shock Absorbers & Dampers — Supplier India",
+    searchTitle: "Shock Absorber & Damper – Industrial Types",
     metaDescription:
       "Industrial shock absorbers, dampers and urethane bumpers to decelerate moving loads smoothly in automation and machines. Request a quote from JIDOKA.",
     keywords: ["shock absorbers", "industrial shock absorbers", "dampers", "urethane bumpers", "shock absorber supplier India", "rotary dampers"],
@@ -799,7 +802,7 @@ export const keywordPages: KeywordPage[] = [
   {
     slug: "casters",
     term: "Casters",
-    searchTitle: "Industrial Casters & Wheels — Supplier India",
+    searchTitle: "Caster Wheel – Swivel, Fixed & Heavy-Duty",
     metaDescription:
       "Industrial casters — swivel, fixed, braked and levelling types for trolleys, machines and equipment. Request a quote from JIDOKA.",
     keywords: ["industrial casters", "caster wheels", "swivel casters", "braked casters", "caster supplier India", "levelling casters"],
@@ -828,7 +831,7 @@ export const keywordPages: KeywordPage[] = [
   {
     slug: "handles-and-levers",
     term: "Handles & Levers",
-    searchTitle: "Machine Handles, Handwheels & Levers — Supplier India",
+    searchTitle: "Handle, Knob & Handwheel for Machines",
     metaDescription:
       "Machine handles, handwheels, pull handles, clamp levers and knobs for equipment and fixtures. Request a quote from JIDOKA.",
     keywords: ["machine handles", "handwheels", "clamp levers", "pull handles", "machine knobs", "handle supplier India"],
@@ -857,7 +860,7 @@ export const keywordPages: KeywordPage[] = [
   {
     slug: "couplings",
     term: "Shaft Couplings",
-    searchTitle: "Shaft Couplings — Disc, Jaw & Universal Joints Supplier India",
+    searchTitle: "Coupling – Shaft, Disc & Flexible Couplings",
     metaDescription:
       "Shaft couplings — disc couplings, jaw/spider types, rigid couplings and universal joints for motor-to-shaft connections. Request a quote from JIDOKA.",
     keywords: ["shaft couplings", "disc couplings", "jaw couplings", "universal joints", "coupling supplier India", "motor couplings"],
@@ -885,6 +888,8 @@ export const keywordPages: KeywordPage[] = [
     related: ["timing-belts-and-pulleys", "chain-and-sprockets", "linear-shafts"],
   },
 ];
+
+export const keywordPages: KeywordPage[] = [...demandPages, ...cataloguePages, ...everydayPages];
 
 export const keywordBySlug = new Map(keywordPages.map((k) => [k.slug, k]));
 

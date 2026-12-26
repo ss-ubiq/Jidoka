@@ -8,7 +8,7 @@ import { MotionAuto } from "@/components/motion/MotionAuto";
  */
 export default function Template({ children }: { children: React.ReactNode }) {
   return (
-    <div className="animate-fade-in">
+    <div className="animate-page-in">
       <MotionAuto />
       {children}
     </div>

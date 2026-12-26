@@ -1,9 +1,11 @@
 /**
  * JSON-LD structured data builders (§59). Only verifiable facts are emitted — no fabricated
  * specifications, prices, ratings, stock or offers. Product schema carries name/sku/category/
- * brand/url and a description, never an invented `offers.price` or spec value (§3).
+ * url and a description, never an invented `offers.price` or spec value (§3).
  */
 import { site } from "./site";
+import { catalogueHref } from "./utils";
+import { productPhotos } from "@/data/productPhotos";
 import type { Family, CatalogueProduct } from "./catalog";
 
 const abs = (path: string) => new URL(path, site.url).toString();
@@ -11,8 +13,12 @@ const abs = (path: string) => new URL(path, site.url).toString();
 export function organizationLd() {
   return {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": ["Organization", "LocalBusiness"],
+    "@id": `${site.url}/#organization`,
     name: site.legalName,
+    image: abs("/opengraph-image"),
+    logo: abs("/icon.svg"),
+    areaServed: { "@type": "Country", name: "India" },
     alternateName: site.name,
     url: site.url,
     description: site.description,
@@ -89,18 +95,19 @@ export function faqLd(faqs: { q: string; a: string }[]) {
   };
 }
 
-export function productLd(product: CatalogueProduct, family: Family) {
+export function productLd(product: CatalogueProduct, family: Family, description: string) {
   return {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.name,
     sku: product.code,
     category: family.name,
-    brand: { "@type": "Brand", name: site.name },
+    // No brand or manufacturer: JIDOKA supplies these products, it does not make them.
     url: abs(`/products/${family.slug}/${product.slug}`),
-    description: `${product.name} — part of JIDOKA's ${family.name} range. ${family.tagline}. Catalogue, technical data and quotation on request.`,
+    description,
+    ...(productPhotos[product.code] ? { image: abs(productPhotos[product.code].src) } : {}),
     ...(product.catalogueFile
-      ? { subjectOf: { "@type": "DigitalDocument", name: `${product.name} — Product Catalogue`, url: abs(product.catalogueFile) } }
+      ? { subjectOf: { "@type": "DigitalDocument", name: `${product.name} — Product Catalogue`, url: abs(catalogueHref(product.catalogueFile)) } }
       : {}),
   };
 }

@@ -6,14 +6,14 @@ import { CtaBand } from "@/components/site/CtaBand";
 import { CatalogueDownload } from "@/components/products/CatalogueDownload";
 import { familiesByDemand, productsOf, catalogueProducts } from "@/lib/catalog";
 
-export const metadata: Metadata = {
-  title: "Catalogue Library",
+export const metadata: Metadata = { alternates: { canonical: "/resources/catalogues" },
+  title: "Industrial Component Catalogues – PDF Download",
   description:
-    "Download JIDOKA product catalogues across all component families — springs, linear motion, power transmission, pneumatics, automation, functional components and more.",
+    "Download JIDOKA product catalogues in PDF: springs, linear motion, power transmission, pneumatics, automation, fasteners, handles and more.",
 };
 
 export default function CatalogueLibraryPage() {
-  const withCat = catalogueProducts.filter((p) => p.catalogueFile);
+  const withCat = catalogueProducts.filter((p, n) => p.catalogueFile && catalogueProducts.findIndex((x) => x.catalogueFile === p.catalogueFile) === n);
   const totalGB = (withCat.reduce((s, p) => s + p.catalogueSizeMB, 0) / 1024).toFixed(1);
   const familiesWithCat = familiesByDemand.filter((f) => productsOf(f.id).some((p) => p.catalogueFile));
   const familiesWithout = familiesByDemand.filter((f) => !productsOf(f.id).some((p) => p.catalogueFile));
@@ -49,7 +49,7 @@ export default function CatalogueLibraryPage() {
                   View family <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {items.flatMap((p) => [
                   <CatalogueDownload
                     key={p.code}

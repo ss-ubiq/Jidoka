@@ -7,9 +7,9 @@ import { keywordPages } from "@/data/keywords";
 import { familyById } from "@/lib/catalog";
 
 export const metadata: Metadata = {
-  title: "Industrial Components Guide — Ejector Pins, Springs, Bearings & More",
+  title: "Industrial Components – Types & Selection Guides",
   description:
-    "Engineering guides to the industrial components JIDOKA supplies — ejector pins, punches, button dies, die springs, gas springs, linear bearings, guide pins, aluminium profile and more. Learn, select, and request a quote.",
+    "Selection guides for gears, bearings, timing belts, ball screws, springs, bolts, clamps, casters, aluminium profile and more. Compare types and request a price.",
   keywords: keywordPages.flatMap((k) => k.keywords.slice(0, 3)),
   alternates: { canonical: "/components" },
 };
@@ -52,7 +52,7 @@ export default function ComponentsHub() {
                   </Link>
                 )}
               </div>
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {items.map((k) => (
                   <Link
                     key={k.slug}

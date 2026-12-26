@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { CheckCircle2, Loader2, Upload, AlertCircle, Plus, Trash2, RotateCcw } from "lucide-react";
-import { requirementTypes } from "@/lib/site";
+import { requirementTypes, site, telHref } from "@/lib/site";
 import { track } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
@@ -68,6 +68,7 @@ export function EnquiryForm({
   const [items, setItems] = useState<QuoteItem[]>([]);
   const [quoteId, setQuoteId] = useState<string | null>(null);
   const [lostFiles, setLostFiles] = useState(false);
+  const [contactBy, setContactBy] = useState("Email");
   // Stable for the life of this form, so a retry after a lost response is recognisable
   // downstream as the same enquiry rather than a second one.
   const [submissionId] = useState(() => newQuoteId().replace("JQ-", "SUB-"));
@@ -166,7 +167,7 @@ export function EnquiryForm({
 
   if (status === "done") {
     return (
-      <div className={cn("rounded-xl border border-positive/30 bg-positive/5 p-8 text-center", className)}>
+      <div role="status" className={cn("rounded-xl border border-positive/30 bg-positive/5 p-8 text-center", className)}>
         <CheckCircle2 className="mx-auto h-12 w-12 text-positive" />
         <h3 className="mt-4 text-xl font-semibold text-fg">Requirement received</h3>
         <p className="mx-auto mt-2 max-w-md text-sm text-fg-subtle">
@@ -240,7 +241,7 @@ export function EnquiryForm({
         <Field label="Name" required><input name="name" required autoComplete="name" className={inputCls} /></Field>
         <Field label="Company" required><input name="company" required autoComplete="organization" className={inputCls} /></Field>
         <Field label="Email" required><input name="email" type="email" required autoComplete="email" className={inputCls} /></Field>
-        <Field label="Phone"><input name="phone" type="tel" autoComplete="tel" className={inputCls} /></Field>
+        <Field label="Phone" required={contactBy !== "Email"}><input name="phone" type="tel" required={contactBy !== "Email"} autoComplete="tel" className={inputCls} /></Field>
       </FieldGrid>
 
       <FieldGrid>
@@ -314,14 +315,14 @@ export function EnquiryForm({
       <FieldGrid>
         <Field label="Required date"><input name="requiredDate" type="date" className={inputCls} /></Field>
         <Field label="Preferred contact">
-          <select name="preferredContact" className={inputCls}>
+          <select name="preferredContact" value={contactBy} onChange={(e) => setContactBy(e.target.value)} className={inputCls}>
             <option>Email</option><option>Phone</option><option>WhatsApp</option>
           </select>
         </Field>
       </FieldGrid>
 
       {error && (
-        <div className="rounded-md border border-danger/30 bg-danger/5 p-3.5">
+        <div role="alert" className="rounded-md border border-danger/30 bg-danger/5 p-3.5">
           <p className="flex items-start gap-2 text-sm text-danger">
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" /> {error}
           </p>
@@ -332,6 +333,12 @@ export function EnquiryForm({
               submission.
             </p>
           )}
+          {status === "error" && (
+            <p className="mt-2 pl-6 text-xs text-fg-subtle">
+              Still not working? Call <a href={telHref} className="font-medium text-accent hover:underline">{site.phone}</a> or
+              email <a href={`mailto:${site.email}`} className="font-medium text-accent hover:underline">{site.email}</a>.
+            </p>
+          )}
         </div>
       )}
 
@@ -339,7 +346,7 @@ export function EnquiryForm({
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="inline-flex h-12 items-center gap-2 rounded-md bg-accent px-7 font-medium text-accent-fg shadow-card transition-all hover:brightness-110 disabled:opacity-60"
+          className="inline-flex h-12 shrink-0 items-center gap-2 whitespace-nowrap rounded-md bg-accent px-7 font-medium text-accent-fg shadow-card transition-all hover:brightness-110 disabled:opacity-60"
         >
           {status === "submitting" ? <><Loader2 className="h-4 w-4 animate-spin" /> Sending…</> : submitLabel[mode]}
         </button>
@@ -475,7 +482,7 @@ const inputCls =
   "h-11 w-full rounded-md border border-border-strong bg-surface px-3.5 text-base text-fg sm:text-sm outline-none transition-colors placeholder:text-muted focus:border-accent focus:ring-2 focus:ring-accent/20";
 
 function FieldGrid({ children }: { children: React.ReactNode }) {
-  return <div className="grid gap-5 sm:grid-cols-2">{children}</div>;
+  return <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">{children}</div>;
 }
 
 function Field({ label, required, children }: { label: string; required?: boolean; children: React.ReactNode }) {

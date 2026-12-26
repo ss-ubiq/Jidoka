@@ -1,17 +1,19 @@
 /**
  * AS ONE Corporation (Japan) range, sold through JIDOKA.
  *
- * Authorized-supplier status was confirmed by JIDOKA on 26 December 2026. Category and
- * example names come from AXEL GLOBAL's publicly indexed listings and are not a complete
+ * Wording follows AS ONE's certification letter of 1 April 2025: JIDOKA is "importing and
+ * reselling the products supplied on individual order basis by AS ONE Corporation" in India.
+ * That letter does not say "authorized", and was valid for one year only, so do not claim
+ * authorized status or cite the letter unless AS ONE issues a new one. Category and example names come from AXEL GLOBAL's publicly indexed listings and are not a complete
  * list. No AS ONE images, specs or item codes are published here: those need AS ONE's
  * own product data and written permission.
  */
 export const asOne = {
   href: "/as-one",
-  status: "Authorized supplier of AS ONE",
+  status: "AS ONE products in India",
   catalogueUrl: "https://www.axel-gl.com/en/asone/",
   summary:
-    "JIDOKA is an authorized supplier of AS ONE Corporation, Japan: laboratory, measuring, testing and factory products, quoted on enquiry.",
+    "JIDOKA imports and resells AS ONE Corporation (Japan) products in India: laboratory, measuring, testing and factory products, supplied to individual order.",
 } as const;
 
 export type AsOneCategory = { code: string; name: string; examples: string[] };

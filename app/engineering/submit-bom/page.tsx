@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { FormPage } from "@/components/forms/FormPage";
-export const metadata: Metadata = { title: "Submit a BOM", description: "Upload a full bill of materials (Excel, CSV or PDF) for review. Multi-line and multi-component procurement support from JIDOKA — no cart, no checkout." };
+export const metadata: Metadata = { alternates: { canonical: "/engineering/submit-bom" }, title: "Submit a BOM for Quotation", description: "Upload a full bill of materials (Excel, CSV or PDF) for review. Multi-line and multi-component procurement support from JIDOKA — no cart, no checkout." };
 export default function Page() {
   return (
     <FormPage

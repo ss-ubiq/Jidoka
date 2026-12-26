@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { FormPage } from "@/components/forms/FormPage";
-export const metadata: Metadata = { title: "Request a Quote", description: "Request a quotation for industrial components. Send a part number, drawing, CAD or BOM — no account or checkout required." };
+export const metadata: Metadata = { alternates: { canonical: "/request-a-quote" }, title: "Request a Quote – Industrial Components", description: "Request a quotation for industrial components. Send a part number, drawing, CAD or BOM — no account or checkout required." };
 export default async function Page({ searchParams }: { searchParams: Promise<{ ref?: string; qty?: string; notes?: string; via?: string; quote?: string }> }) {
   const { ref, qty, notes, via, quote } = await searchParams;
   return (

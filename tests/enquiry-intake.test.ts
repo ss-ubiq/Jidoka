@@ -279,6 +279,14 @@ describe("POST /api/enquiry only confirms what was actually delivered", () => {
     expect((await post(enquiry({ name: "x".repeat(5000) }))).status).toBe(400);
   });
 
+  it("needs a usable phone number when the buyer asks for a call or WhatsApp", async () => {
+    const post = await loadRoute();
+    expect((await post(enquiry({ preferredContact: "WhatsApp" }))).status).toBe(400);
+    expect((await post(enquiry({ preferredContact: "Phone", phone: "12" }))).status).toBe(400);
+    // Valid number: gets past validation, then stops because no destination is configured here.
+    expect((await post(enquiry({ preferredContact: "Phone", phone: "+91 98765 43210" }))).status).toBe(503);
+  });
+
   it("rejects a disallowed or oversized attachment", async () => {
     const post = await loadRoute();
     const exe = new File([new Uint8Array(10)], "payload.exe");
