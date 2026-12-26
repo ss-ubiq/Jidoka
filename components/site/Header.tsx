@@ -48,10 +48,12 @@ export function Header() {
     };
   }, []);
 
-  // Close menus on route change.
+  // Close menus on route change, and drop any text selection: the header and footer stay
+  // mounted across client-side navigation, so the browser would keep it highlighted.
   useEffect(() => {
     setOpenMenu(null);
     setMobileOpen(false);
+    window.getSelection()?.removeAllRanges();
   }, [pathname]);
 
   // Close on Escape.
