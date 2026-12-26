@@ -56,6 +56,8 @@ export const metadata: Metadata = {
     type: "website",
     siteName: site.name,
     locale: "en_IN",
+    // Next.js resolves this against the page being rendered, so every page states its own address.
+    url: "./",
     // No title or description here: Next.js then uses each page's own, so a shared link
     // shows the page it points to. The picture comes from opengraph-image.tsx.
   },

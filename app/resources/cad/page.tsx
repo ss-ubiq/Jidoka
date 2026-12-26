@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/site/PageHeader";
 import { CtaBand, PlaceholderNotice } from "@/components/site/CtaBand";
-export const metadata: Metadata = { title: "CAD & Drawings", description: "Request CAD files and drawings for JIDOKA components, per product where available." };
+export const metadata: Metadata = { alternates: { canonical: "/resources/cad" }, title: "CAD & Drawings", description: "Request CAD files and drawings for JIDOKA components, per product where available." };
 export default function Page() {
   return (
     <>

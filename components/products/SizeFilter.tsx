@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Search } from "lucide-react";
 
 /**
@@ -11,7 +11,12 @@ export function SizeFilter({ example }: { example: string }) {
   const [query, setQuery] = useState("");
   const [found, setFound] = useState<number | null>(null);
 
+  // Until something is typed every row is already showing, so there is nothing to go through.
+  const used = useRef(false);
+
   useEffect(() => {
+    if (!query && !used.current) return;
+    used.current = true;
     const wanted = query.toLowerCase().split(/[\s,x×*]+/).filter(Boolean);
     let count = 0;
     document.querySelectorAll<HTMLElement>("[data-size-table]").forEach((table) => {

@@ -24,6 +24,17 @@ export function organizationLd() {
     description: site.description,
     ...(site.email ? { email: site.email } : {}),
     ...(site.phone ? { telephone: site.phone } : {}),
+    ...(site.phone
+      ? {
+          contactPoint: {
+            "@type": "ContactPoint",
+            contactType: "sales",
+            telephone: site.phone,
+            ...(site.email ? { email: site.email } : {}),
+            areaServed: "IN",
+          },
+        }
+      : {}),
     address: {
       "@type": "PostalAddress",
       name: site.address.name,

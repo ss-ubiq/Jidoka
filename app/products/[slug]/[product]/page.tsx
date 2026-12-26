@@ -16,6 +16,7 @@ import { groupsForProduct } from "@/lib/catalogueItems";
 import { guidesForProduct } from "@/lib/guides";
 import { CatalogueGroups } from "@/components/products/CatalogueGroups";
 import { OpenTargetGroup } from "@/components/products/OpenTargetGroup";
+import { industriesForFamily } from "@/data/discovery";
 import { productPhotos } from "@/data/productPhotos";
 import { toolsByProduct, toolHrefForProduct } from "@/data/tools";
 
@@ -57,6 +58,7 @@ export default async function ProductPage({
   const { family, product: p } = resolved;
   const related = relatedProducts(p);
   const relFamilies = relatedFamilies(family);
+  const industries = industriesForFamily(family.id);
 
   const refLabel = `${p.name} (${p.code})`;
   const groups = groupsForProduct(p.code);
@@ -308,6 +310,20 @@ export default async function ProductPage({
                 </li>
               ))}
             </ul>
+            {industries.length > 0 && (
+              <>
+                <h3 className="mt-5 text-sm font-semibold text-fg">Industries</h3>
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {industries.map((i) => (
+                    <li key={i.slug}>
+                      <Link href={`/industries/${i.slug}`} className="rounded-full border border-border bg-surface-2 px-2.5 py-1 text-xs text-fg-subtle hover:border-accent/40 hover:text-accent">
+                        {i.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
           </div>
         </aside>
       </div>

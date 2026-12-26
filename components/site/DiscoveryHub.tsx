@@ -3,7 +3,8 @@ import { ArrowRight, CheckCircle2, Boxes, ListChecks } from "lucide-react";
 import { PageHeader, type Crumb } from "@/components/site/PageHeader";
 import { motifFor, type HeaderMotif } from "@/components/site/HeaderVisual";
 import { CtaBand } from "@/components/site/CtaBand";
-import { familyNeed, type DiscoveryItem } from "@/data/discovery";
+import { applications, familyNeed, industries, solutions, type DiscoveryItem } from "@/data/discovery";
+import { keywordsByFamily } from "@/data/keywords";
 import type { Family } from "@/data/families";
 
 /** Index page for Applications / Industries (§29, §31). */
@@ -67,6 +68,12 @@ export function DiscoveryDetail({
   families: Family[];
   crumbs: Crumb[];
 }) {
+  const siblings = kind === "Industry" ? industries : kind === "Application" ? applications : solutions;
+  const basePath = kind === "Industry" ? "/industries" : kind === "Application" ? "/applications" : "/solutions";
+  const others = siblings.filter((s) => s.slug !== item.slug);
+  // A few guides from each family, so the list covers the whole need and not only the first family.
+  const guides = [...new Map(families.flatMap((f) => (keywordsByFamily[f.id] ?? []).slice(0, 5)).map((k) => [k.slug, k])).values()];
+
   return (
     <>
       <PageHeader
@@ -124,6 +131,19 @@ export function DiscoveryDetail({
               </p>
             </section>
           )}
+
+          {guides.length > 0 && (
+            <section>
+              <h2 className="text-xl font-semibold text-fg">Popular components for {item.name.toLowerCase()}</h2>
+              <ul className="mt-5 grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2">
+                {guides.map((g) => (
+                  <li key={g.slug}>
+                    <Link href={`/components/${g.slug}`} className="inline-block py-1 text-sm font-medium text-accent hover:underline">{g.term}</Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </div>
 
         {/* Sidebar */}
@@ -139,6 +159,16 @@ export function DiscoveryDetail({
                 Send Requirement
               </Link>
             </div>
+          </div>
+          <div className="rounded-xl border border-border bg-surface p-5 shadow-card">
+            <h3 className="text-sm font-semibold text-fg">Other {basePath.slice(1)}</h3>
+            <ul className="mt-2">
+              {others.map((o) => (
+                <li key={o.slug}>
+                  <Link href={`${basePath}/${o.slug}`} className="inline-block py-1 text-sm text-accent hover:underline">{o.name}</Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </aside>
       </div>

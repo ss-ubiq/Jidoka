@@ -8,6 +8,7 @@ import { ALLOWED_EXTENSIONS, UPLOAD_MAX_FILES, UPLOAD_MAX_FILE_BYTES, UPLOAD_MAX
 import { QUOTE_IDLE_MS, QUOTE_MAX_AGE_MS } from "@/lib/quote";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/privacy" },
   title: "Privacy Policy",
   description: "What this website collects, where it goes, how long it is kept, and what it never does.",
 };

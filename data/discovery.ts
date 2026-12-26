@@ -203,6 +203,11 @@ export function familiesFor(item: DiscoveryItem): Family[] {
   return item.familyIds.map((id) => familyById.get(id)).filter(Boolean) as Family[];
 }
 
+/** Industries a family is used in, so product pages can link back to them. */
+export function industriesForFamily(familyId: string): DiscoveryItem[] {
+  return industries.filter((i) => i.familyIds.includes(familyId));
+}
+
 export const applicationBySlug = new Map(applications.map((a) => [a.slug, a]));
 export const industryBySlug = new Map(industries.map((i) => [i.slug, i]));
 export const solutionBySlug = new Map(solutions.map((s) => [s.slug, s]));

@@ -113,12 +113,14 @@ export function MotionAuto() {
     );
 
     const siblingIndex = new Map<Element, number>();
-    for (const el of candidates) {
+    // Measure everything before changing anything: mixing the two makes the browser lay the
+    // page out again for every card.
+    const passed = candidates.map((el) => el.getBoundingClientRect().bottom < 0);
+    for (const [i, el] of candidates.entries()) {
       // Hydration can lag the user's scrolling: anything already scrolled
       // past must stay visible and static — hiding it would leave blank
       // content the user only recovers by scrolling back up.
-      const rect = el.getBoundingClientRect();
-      if (rect.bottom < 0) {
+      if (passed[i]) {
         el.dataset.motion = "auto";
         if (isCard(el)) initTilt(el);
         continue;

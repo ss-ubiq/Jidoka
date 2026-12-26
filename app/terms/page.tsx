@@ -6,6 +6,7 @@ import { LegalDoc, LegalSection, LegalList } from "@/components/site/LegalDoc";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/terms" },
   title: "Terms of Use",
   description: "The terms on which JIDOKA offers this website, its catalogue information and its enquiry service.",
 };

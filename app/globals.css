@@ -465,6 +465,22 @@
   }
 }
 
+/* These three repaint on the main thread for as long as the page is open, which keeps a phone
+   busy while it is still loading. Phones and tablets get the resting frame instead. */
+@media (max-width: 1023.98px) {
+  .hero-grid,
+  .heading-shimmer,
+  .centerline {
+    animation: none;
+  }
+}
+
+/* Long size charts: tables are laid out only when they come near the screen. */
+[data-size-table] {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 36rem;
+}
+
 /* Reserve space for the mobile action bar (fixed, lg:hidden) + iOS safe area. */
 @media (max-width: 1023.98px) {
   body {

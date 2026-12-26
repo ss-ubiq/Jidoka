@@ -5,6 +5,7 @@ import { catalogueProducts, familyById } from "@/lib/catalog";
 
 export const metadata: Metadata = {
   title: "Compare Components",
+  alternates: { canonical: "/engineering/compare" },
   description:
     "Compare JIDOKA components side by side on family, category, applications and catalogue — an engineering comparison, not a shopping cart.",
 };
