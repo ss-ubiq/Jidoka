@@ -4,6 +4,7 @@ import { families } from "@/data/families";
 import { applications, industries, solutions } from "@/data/discovery";
 import { allProductPaths } from "@/lib/catalog";
 import { keywordPages } from "@/data/keywords";
+import { chartHref, sizeChartPages } from "@/lib/sizeCharts";
 import { tools } from "@/data/tools";
 export default function sitemap(): MetadataRoute.Sitemap {
   const u = (p: string) => `${site.url}${p}`;
@@ -14,6 +15,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...allProductPaths().map((p) => ({ url: u(`/products/${p.slug}/${p.product}`), changeFrequency: "monthly" as const, priority: 0.7 })),
     { url: u("/components"), changeFrequency: "weekly" as const, priority: 0.9 },
     ...keywordPages.map((k) => ({ url: u(`/components/${k.slug}`), changeFrequency: "weekly" as const, priority: 0.9 })),
+    { url: u("/components/size-charts"), changeFrequency: "monthly" as const, priority: 0.8 },
+    ...sizeChartPages.map((k) => ({ url: u(chartHref(k.slug)), changeFrequency: "monthly" as const, priority: 0.8 })),
     ...tools.map((t) => ({ url: u(`/tools/${t.slug}`), changeFrequency: "monthly" as const, priority: 0.8 })),
     ...solutions.map((s) => ({ url: u(`/solutions/${s.slug}`), changeFrequency: "monthly" as const, priority: 0.6 })),
     ...applications.map((a) => ({ url: u(`/applications/${a.slug}`), changeFrequency: "monthly" as const, priority: 0.6 })),

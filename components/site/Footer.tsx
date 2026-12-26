@@ -23,6 +23,7 @@ const columns: { title: string; links: { label: string; href: string }[] }[] = [
         href: `/components/${slug}`,
       })),
       { label: "All component guides", href: "/components" },
+      { label: "Size Charts", href: "/components/size-charts" },
     ],
   },
   {

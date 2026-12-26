@@ -14,6 +14,7 @@ import { familyById } from "@/lib/catalog";
 import { keywordExtras } from "@/data/keywordExtras";
 import { groupsForSlices } from "@/lib/catalogueItems";
 import { metaText } from "@/lib/utils";
+import { chartHref, chartName, hasSizeChart } from "@/lib/sizeCharts";
 import { CatalogueGroups } from "@/components/products/CatalogueGroups";
 
 export function generateStaticParams() {
@@ -106,6 +107,16 @@ export default async function KeywordPage({ params }: { params: Promise<{ slug: 
               <p className="mt-1 text-sm text-muted">Types and order codes you can ask us to quote.</p>
               <CatalogueGroups groups={groups} linkItems />
             </section>
+          )}
+
+          {hasSizeChart.has(k.slug) && (
+            <Link href={chartHref(k.slug)} className="flex items-center justify-between gap-4 rounded-lg border border-accent/30 bg-accent-soft/40 p-5 transition-colors hover:border-accent/50">
+              <span>
+                <span className="block text-base font-semibold text-fg">{chartName(k)} size chart</span>
+                <span className="mt-1 block text-sm text-fg-subtle">Look up sizes in mm and order codes.</span>
+              </span>
+              <ArrowRight className="h-5 w-5 shrink-0 text-accent" />
+            </Link>
           )}
 
           {/* Selection */}

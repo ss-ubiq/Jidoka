@@ -22,13 +22,17 @@ const guideNames = keywordPages.map((k) => ({
   names: [k.term, ...k.keywords, ...(keywordExtras[k.slug]?.alsoCalled ?? [])].map(normaliseQuery),
 }));
 
-/** Guides with a name containing every word; an exact name ranks first. `words` is normalised. */
+/** How much of the catalogue a guide covers, so "t-slot nut" opens T-Nuts before all profile accessories. */
+const breadth = new Map(keywordPages.map((k) => [k.slug, itemsForGuide(k.slug).length || Infinity]));
+const narrower = (a: KeywordPage, b: KeywordPage) => (breadth.get(a.slug) === breadth.get(b.slug) ? 0 : breadth.get(a.slug)! - breadth.get(b.slug)!);
+
+/** Guides with a name containing every word; an exact name ranks first, then the more specific guide. `words` is normalised. */
 export function searchGuides(words: string): { guide: KeywordPage; exact: boolean }[] {
   if (words.length < 2) return [];
   return guideNames
     .filter((g) => g.names.some((n) => hasWords(n, words)))
     .map((g) => ({ guide: g.k, exact: g.names.includes(words), first: normaliseQuery(g.k.term) === words }))
-    .sort((a, b) => Number(b.first) - Number(a.first) || Number(b.exact) - Number(a.exact));
+    .sort((a, b) => Number(b.first) - Number(a.first) || Number(b.exact) - Number(a.exact) || (a.exact && b.exact ? narrower(a.guide, b.guide) : 0));
 }
 
 /** Every word used in a product or guide name, for correcting spelling. */

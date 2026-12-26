@@ -12,6 +12,8 @@
 
 import { cataloguePages } from "./keywordsCatalogue";
 import { everydayPages } from "./keywordsEveryday";
+import { specificPages } from "./keywordsSpecific";
+import { searchedFor } from "./searchedFor";
 
 export type KeywordFaq = { q: string; a: string };
 export type KeywordType = { name: string; desc: string };
@@ -889,7 +891,12 @@ const demandPages: KeywordPage[] = [
   },
 ];
 
-export const keywordPages: KeywordPage[] = [...demandPages, ...cataloguePages, ...everydayPages];
+export const keywordPages: KeywordPage[] = [...demandPages, ...cataloguePages, ...everydayPages, ...specificPages].map((k) => {
+  const more = searchedFor[k.slug];
+  return more
+    ? { ...k, keywords: [...new Set([...k.keywords, ...(more.keywords ?? [])])], faqs: [...k.faqs, ...(more.faqs ?? [])] }
+    : k;
+});
 
 export const keywordBySlug = new Map(keywordPages.map((k) => [k.slug, k]));
 

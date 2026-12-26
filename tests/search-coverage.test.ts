@@ -3,6 +3,8 @@ import { catalogueSections, productHref } from "@/data/catalogueSections";
 import { keywordExtras } from "@/data/keywordExtras";
 import { keywordBySlug, keywordPages } from "@/data/keywords";
 import { correctSpelling, searchGuides } from "@/lib/guides";
+import { chartName, sizeChartPages, sizeCharts, sizeTablesFor } from "@/lib/sizeCharts";
+import { metaText } from "@/lib/utils";
 import { catalogueItems, groupsForProduct, groupsForSlices, itemHref, normaliseQuery, searchItems } from "@/lib/catalogueItems";
 
 describe("catalogue items", () => {
@@ -90,6 +92,45 @@ describe("component pages", () => {
         for (const g of s.groups ?? []) expect(catalogueItems.some((i) => i.section === s.section && i.group === g), `${s.section}: ${g}`).toBe(true);
       }
     }
+  });
+});
+
+describe("searched names", () => {
+  it("adds names only to pages that exist, and asks no question twice on a page", async () => {
+    const { searchedFor } = await import("@/data/searchedFor");
+    for (const slug of Object.keys(searchedFor)) expect(keywordBySlug.has(slug), slug).toBe(true);
+    for (const k of keywordPages) expect(new Set(k.faqs.map((f) => f.q)).size, k.slug).toBe(k.faqs.length);
+    for (const k of keywordPages) expect(metaText(k.metaDescription).length, k.slug).toBeLessThanOrEqual(165);
+  });
+
+  it("opens the right page for what buyers type", () => {
+    for (const [q, slug] of [
+      ["t slot nut", "t-nuts"], ["idler pulley", "idler-pulleys"], ["clamping lever", "clamp-levers"], ["toggle latch", "draw-latches"],
+      ["taper roller bearing", "roller-bearings"], ["flow control valve", "speed-control-valves"], ["belleville washer", "disc-springs"],
+      ["shaft collar price", "shaft-collars"], ["die spring color chart", "die-springs"], ["ball screw hsn code", "ball-screws"], ["ucp204", "pillow-block-bearings"],
+    ]) expect(searchGuides(normaliseQuery(q))[0]?.guide.slug, q).toBe(slug);
+  });
+});
+
+describe("size charts", () => {
+  it("line up with the catalogue items", () => {
+    expect(sizeCharts.length).toBe(catalogueItems.length);
+    sizeCharts.forEach((c, n) => expect([c.section, c.code]).toEqual([catalogueItems[n].section, catalogueItems[n].codes[0]]));
+    for (const c of sizeCharts) for (const r of c.rows) expect(r.length, c.code).toBe(c.columns.length);
+  });
+
+  it("have short unique titles and list each type once", () => {
+    const names = sizeChartPages.map(chartName);
+    expect(new Set(names).size).toBe(names.length);
+    for (const n of names) expect(n.length, n).toBeLessThanOrEqual(34);
+    const listed = sizeChartPages.flatMap((k) => sizeTablesFor(k.slug)).map((t) => `${t.section} ${t.codes.join()} ${t.title}`);
+    expect(new Set(listed).size).toBe(listed.length);
+    for (const k of sizeChartPages) expect(sizeTablesFor(k.slug).reduce((n, t) => n + t.rows.length, 0), k.slug).toBeLessThanOrEqual(900);
+  });
+
+  it("show the standard 6205 bearing", () => {
+    const rows = sizeTablesFor("ball-bearings").flatMap((t) => t.rows);
+    expect(rows.some((r) => r[0].startsWith("6205") && r[1] === "25" && r[2] === "52" && r[3] === "15")).toBe(true);
   });
 });
 

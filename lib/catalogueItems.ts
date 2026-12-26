@@ -69,7 +69,7 @@ const sectionInfo = new Map(catalogueSections.map((s) => [s.key, s]));
 export const itemHref = (i: CatalogueItem) => `${productHref[ownerOf(i) ?? sectionInfo.get(i.section)!.product]}#${slugify(i.group)}`;
 
 /** Words people add to a search that say nothing about the product. */
-const FILLER = new Set("near me in india noida delhi ncr supplier suppliers dealer dealers distributor distributors manufacturer manufacturers price prices buy online shop for the of a an and best".split(" "));
+const FILLER = new Set("near me in india noida delhi ncr supplier suppliers dealer dealers distributor distributors manufacturer manufacturers price prices buy online shop for the of a an and best alternative equivalent hsn code chart catalogue catalog pdf 3d".split(" "));
 
 /** One spelling for words the books and customers write differently. */
 const unify = (text: string) =>
