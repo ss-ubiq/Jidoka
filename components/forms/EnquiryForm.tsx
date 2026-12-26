@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { CheckCircle2, Loader2, Upload, AlertCircle, Plus, Trash2, RotateCcw } from "lucide-react";
 import { requirementTypes, site, telHref } from "@/lib/site";
 import { track } from "@/lib/analytics";
@@ -90,6 +90,15 @@ export function EnquiryForm({
     track("rfq_start", { mode });
   }, [mode]);
 
+  // The form is much taller than the confirmation that replaces it, so without this the
+  // visitor is left looking at the footer and may think nothing was sent.
+  const confirmation = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (status !== "done") return;
+    confirmation.current?.scrollIntoView({ block: "center" });
+    confirmation.current?.focus({ preventScroll: true });
+  }, [status]);
+
   const updateItems = useCallback((next: QuoteItem[]) => {
     setItems(next);
     if (next.length) setQuoteId(writeQuote(next).quoteId);
@@ -167,7 +176,7 @@ export function EnquiryForm({
 
   if (status === "done") {
     return (
-      <div role="status" className={cn("rounded-xl border border-positive/30 bg-positive/5 p-8 text-center", className)}>
+      <div ref={confirmation} tabIndex={-1} role="status" className={cn("rounded-xl border border-positive/30 bg-positive/5 p-8 text-center outline-none", className)}>
         <CheckCircle2 className="mx-auto h-12 w-12 text-positive" />
         <h3 className="mt-4 text-xl font-semibold text-fg">Requirement received</h3>
         <p className="mx-auto mt-2 max-w-md text-sm text-fg-subtle">

@@ -16,6 +16,17 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        // Netlify applies the [[headers]] in netlify.toml to static files only, so pages
+        // rendered by Next need the same set here. SAMEORIGIN keeps the tool iframes working.
+        source: "/:path*",
+        headers: [
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
+        ],
+      },
+      {
         // Long-cache the immutable catalogue PDFs.
         source: "/catalogues/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
