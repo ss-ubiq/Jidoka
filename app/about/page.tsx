@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { PageHeader } from "@/components/site/PageHeader";
 import { CtaBand } from "@/components/site/CtaBand";
 import { families } from "@/data/families";
+import { asOne } from "@/data/asOne";
 export const metadata: Metadata = { title: "About JIDOKA", description: "JIDOKA supplies precision industrial components and engineering solutions for automation, mould & die, machine building and manufacturing." };
 const pillars = [
   { title: "What we do", body: "We help industrial companies find, specify, source and discuss components for machines, tooling, automation and manufacturing — across twelve engineering families." },
@@ -39,6 +40,13 @@ export default function Page() {
               </li>
             ))}
           </ul>
+        </div>
+        <div className="mt-6 rounded-xl border border-border bg-surface p-7 shadow-card">
+          <h2 className="text-lg font-semibold text-fg">{asOne.status}</h2>
+          <p className="mt-2 max-w-2xl text-sm text-fg-subtle">{asOne.summary}</p>
+          <Link href={asOne.href} className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline">
+            Explore the AS ONE range <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
       </div>
       <CtaBand title="Let's discuss your requirement" body="Whether it's one component or a full BOM, start a technical conversation with JIDOKA." primary={{ label: "Request a Quote", href: "/request-a-quote" }} secondary={{ label: "Contact Us", href: "/contact" }} />

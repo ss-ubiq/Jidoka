@@ -6,6 +6,7 @@ import { SearchBox } from "@/components/search/SearchBox";
 import { TrackOnMount } from "@/components/analytics/TrackOnMount";
 import { classifyQuery } from "@/lib/analytics";
 import { searchCatalogue } from "@/lib/catalog";
+import { asOne, searchAsOne } from "@/data/asOne";
 
 export const metadata: Metadata = {
   title: "Search",
@@ -16,6 +17,8 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   const { q = "" } = await searchParams;
   const query = q.trim();
   const hits = query ? searchCatalogue(query) : [];
+  const asOneHits = searchAsOne(query);
+  const total = hits.length + asOneHits.length;
   const toolMatch = query ? matchTool(query) : null;
 
   const familyHits = hits.filter((h) => h.kind === "family");
@@ -32,7 +35,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
         </div>
       </div>
 
-      {query && hits.length === 0 && <TrackOnMount event="search_no_result" props={{ kind: classifyQuery(query), length: query.length }} />}
+      {query && total === 0 && <TrackOnMount event="search_no_result" props={{ kind: classifyQuery(query), length: query.length }} />}
 
       {query && (
         <div className="mx-auto mt-12 max-w-3xl space-y-10">
@@ -66,8 +69,8 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
             </Link>
           )}
           <p className="text-sm text-muted">
-            {hits.length > 0
-              ? `${hits.length} result${hits.length > 1 ? "s" : ""} for “${query}”`
+            {total > 0
+              ? `${total} result${total > 1 ? "s" : ""} for “${query}”`
               : `No exact match for “${query}”`}
           </p>
 
@@ -101,6 +104,14 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
             </ResultGroup>
           )}
 
+          {asOneHits.length > 0 && (
+            <ResultGroup icon={Package} title="AS ONE Range">
+              {asOneHits.map((c) => (
+                <ResultRow key={c.code} href={asOne.href} title={c.name} sub={c.examples.join(", ") || "Quoted on enquiry"} tag={c.code} />
+              ))}
+            </ResultGroup>
+          )}
+
           {/* No-result / can't-find experience (§24, §58) */}
           <div className="rounded-xl border border-accent/20 bg-accent-soft/50 p-7">
             <div className="flex items-start gap-4">
@@ -109,7 +120,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
               </span>
               <div>
                 <h2 className="text-lg font-semibold text-fg">
-                  {hits.length > 0 ? "Not quite what you needed?" : "We couldn't find an exact match."}
+                  {total > 0 ? "Not quite what you needed?" : "We couldn't find an exact match."}
                 </h2>
                 <p className="mt-1 text-sm text-fg-subtle">
                   Send us the part number, a drawing, a photo or your requirement — our engineering team will

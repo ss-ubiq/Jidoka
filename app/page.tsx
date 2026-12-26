@@ -22,6 +22,7 @@ import { Section, SectionHeading, Eyebrow, Badge } from "@/components/ui/Primiti
 import { Carousel } from "@/components/ui/Carousel";
 import { LinkButton } from "@/components/ui/Button";
 import { familiesByDemand } from "@/data/families";
+import { asOne, asOneCategories } from "@/data/asOne";
 
 const discoveryPaths = [
   {
@@ -258,6 +259,29 @@ export default function HomePage() {
               </TiltCard>
             ))}
           </Carousel>
+        </Reveal>
+      </Section>
+
+      {/* ===================== AS ONE ===================== */}
+      <Section className="border-b border-border">
+        <Reveal>
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <SectionHeading
+              eyebrow={asOne.status}
+              title="Laboratory, measuring and factory products from Japan"
+              lead="JIDOKA is an authorized supplier of AS ONE Corporation. Send an AS ONE item code or describe what you need, and we'll quote it."
+            />
+            <LinkButton href={asOne.href} variant="secondary" className="shrink-0">
+              Explore the AS ONE range <ArrowRight className="h-4 w-4" />
+            </LinkButton>
+          </div>
+          <ul className="mt-8 flex flex-wrap gap-2">
+            {asOneCategories.map((c) => (
+              <li key={c.code} className="rounded-full border border-border bg-surface px-3.5 py-1.5 text-sm text-fg-subtle">
+                {c.name}
+              </li>
+            ))}
+          </ul>
         </Reveal>
       </Section>
 

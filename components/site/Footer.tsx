@@ -8,7 +8,10 @@ import { keywordPages } from "@/data/keywords";
 const columns: { title: string; links: { label: string; href: string }[] }[] = [
   {
     title: "Products",
-    links: families.slice(0, 6).map((f) => ({ label: f.name, href: `/products/${f.slug}` })),
+    links: [
+      ...families.slice(0, 6).map((f) => ({ label: f.name, href: `/products/${f.slug}` })),
+      { label: "AS ONE Range", href: "/as-one" },
+    ],
   },
   {
     title: "Popular Components",

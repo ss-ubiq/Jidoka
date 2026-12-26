@@ -38,6 +38,9 @@ export function ProductsMegaMenu({ onNavigate }: { onNavigate?: () => void }) {
         <Link href="/products" onClick={onNavigate} className="flex items-center justify-between rounded-md px-2 py-1.5 text-sm text-fg hover:bg-surface">
           View all products <ArrowRight className="h-3.5 w-3.5 text-muted" />
         </Link>
+        <Link href="/as-one" onClick={onNavigate} className="flex items-center justify-between rounded-md px-2 py-1.5 text-sm text-fg hover:bg-surface">
+          AS ONE range <ArrowRight className="h-3.5 w-3.5 text-muted" />
+        </Link>
         <Link href="/search" onClick={onNavigate} className="flex items-center justify-between rounded-md px-2 py-1.5 text-sm text-fg hover:bg-surface">
           Part number search <ArrowRight className="h-3.5 w-3.5 text-muted" />
         </Link>

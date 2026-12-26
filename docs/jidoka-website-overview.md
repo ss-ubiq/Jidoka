@@ -193,6 +193,7 @@ Branch 1 is the JIDOKA AI Revenue Manager; the lead contract is documented in
 | `/products` | ○ | All 12 families |
 | `/products/[slug]` | ● | One family — subfamilies, products, tools, guides |
 | `/products/[slug]/[product]` | ● | One catalogue product — codes, catalogue PDF, "Build a part number" |
+| `/as-one` | ○ | AS ONE (Japan) range — authorized-supplier page; categories in `data/asOne.ts`, quoted on enquiry |
 | `/components` | ○ | Keyword hub |
 | `/components/[slug]` | ● | 28 SEO landing pages — content, FAQs, FAQPage schema |
 | `/solutions`, `/solutions/[slug]` | ○ ● | 7 solution routes (Mould & Die, Automation, Machine Building…) |

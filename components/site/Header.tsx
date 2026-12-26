@@ -76,7 +76,7 @@ export function Header() {
           <Logo />
 
           {/* Desktop nav */}
-          <nav className="hidden items-center lg:flex" aria-label="Primary">
+          <nav className="hidden items-center xl:flex" aria-label="Primary">
             {mainNav.map((item) => {
               const hasPanel = menusWithPanels.has(item.label);
               const active = pathname.startsWith(item.href) && item.href !== "/";
@@ -120,7 +120,7 @@ export function Header() {
             <button
               onClick={() => setMobileOpen((v) => !v)}
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
-              className="grid h-10 w-10 place-items-center rounded-md text-fg lg:hidden"
+              className="grid h-10 w-10 place-items-center rounded-md text-fg xl:hidden"
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -138,7 +138,7 @@ export function Header() {
       {/* Desktop mega-menu panel */}
       {openMenu && menusWithPanels.has(openMenu) && (
         <div
-          className="absolute inset-x-0 top-full hidden animate-fade-in-fast border-b border-border bg-bg/95 shadow-card-lg backdrop-blur-xl lg:block"
+          className="absolute inset-x-0 top-full hidden animate-fade-in-fast border-b border-border bg-bg/95 shadow-card-lg backdrop-blur-xl xl:block"
           onMouseEnter={() => setOpenMenu(openMenu)}
         >
           <div className="container-page py-7">
@@ -157,7 +157,7 @@ export function Header() {
 
 function MobileNav({ onClose }: { onClose: () => void }) {
   return (
-    <div className="lg:hidden">
+    <div className="xl:hidden">
       <div className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-bg animate-fade-in-fast">
         <div className="container-page space-y-1 py-4">
           {mainNav.map((item) => (

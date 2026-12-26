@@ -57,6 +57,7 @@ export type NavGroup = { label: string; href: string; children?: NavChild[] };
 /** Top-level information architecture (§70). */
 export const mainNav: NavGroup[] = [
   { label: "Products", href: "/products" },
+  { label: "AS ONE", href: "/as-one" },
   { label: "Solutions", href: "/solutions" },
   { label: "Applications", href: "/applications" },
   { label: "Industries", href: "/industries" },
