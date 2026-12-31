@@ -134,6 +134,17 @@ describe("size charts", () => {
   });
 });
 
+describe("standard sizes", () => {
+  it("fill every column and list each size once", () => {
+    const pages = keywordPages.filter((k) => k.standardSizes);
+    expect(pages.map((k) => k.slug)).toContain("ejector-pins");
+    for (const { slug, standardSizes: s } of pages) {
+      for (const r of s!.rows) expect(r.length, slug).toBe(s!.columns.length);
+      expect(new Set(s!.rows.map((r) => r[0])).size, slug).toBe(s!.rows.length);
+    }
+  });
+});
+
 describe("photos", () => {
   it("serves no supplier photo while they are switched off", async () => {
     const { showCataloguePhotos } = await import("@/lib/catalogueItems");

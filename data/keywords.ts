@@ -18,6 +18,9 @@ import { searchedFor } from "./searchedFor";
 export type KeywordFaq = { q: string; a: string };
 export type KeywordType = { name: string; desc: string };
 
+/** Published standard dimensions, for parts our catalogues do not cover. Never JIDOKA stock. */
+export type StandardSizes = { title: string; intro: string; columns: string[]; rows: string[][]; note: string };
+
 export type KeywordPage = {
   slug: string;
   term: string; // the H1 / generic search term
@@ -28,6 +31,7 @@ export type KeywordPage = {
   whatIs: string;
   types: KeywordType[];
   materials?: string;
+  standardSizes?: StandardSizes;
   selection: string[];
   faqs: KeywordFaq[];
   familyId: string;
@@ -38,9 +42,9 @@ const demandPages: KeywordPage[] = [
   {
     slug: "ejector-pins",
     term: "Ejector Pins",
-    searchTitle: "Ejector Pin – SKD61 & SKH51",
+    searchTitle: "Ejector Pins – Size Chart, Types, SKD61 & SKH51",
     metaDescription:
-      "Straight, precision and rectangular ejector pins in SKD61 and SKH51 for plastic moulds and die casting. Request a quote from JIDOKA — ejector pin supplier for tool rooms across India.",
+      "Ejector pins for plastic moulds and die casting: size chart in mm, types, SKD61 and SKH51. Send your size for a price. JIDOKA, supplier across India.",
     keywords: ["ejector pins", "ejector pin supplier India", "SKD61 ejector pins", "SKH51 ejector pins", "straight ejector pins", "precision ejector pins", "mould ejector pins", "ejector pin price"],
     intro:
       "Ejector pins push the finished part off the core when a plastic mould or die opens. They cycle millions of times against heat and friction, so material, hardness and fit decide tool life.",
@@ -55,6 +59,18 @@ const demandPages: KeywordPage[] = [
     ],
     materials:
       "Common grades are SKD61 (H13 equivalent hot-work tool steel, typically nitrided for wear) and SKH51 (M2 high-speed steel) for higher temperature and abrasive resins. Surface treatments such as nitriding improve wear and galling resistance.",
+    // Checked against two manufacturers' ISO 6751 / DIN 1530 tables, December 2026. Only sizes where both agree.
+    standardSizes: {
+      title: "Ejector pin size chart (ISO 6751 / DIN 1530)",
+      intro: "Standard dimensions in mm for straight ejector pins with a cylindrical head. The letters match the drawing.",
+      columns: ["Pin diameter D", "Head diameter H", "Head thickness T"],
+      rows: [
+        ["2", "4", "2"], ["2.5", "5", "2"], ["3", "6", "3"], ["3.5", "7", "3"], ["4", "8", "3"], ["4.5", "8", "3"],
+        ["5", "10", "3"], ["5.5", "10", "3"], ["6", "12", "5"], ["6.5", "12", "5"], ["7", "12", "5"], ["8", "14", "5"],
+        ["10", "16", "5"], ["12", "18", "7"], ["14", "22", "7"], ["16", "22", "7"], ["18", "24", "7"], ["20", "26", "8"],
+      ],
+      note: "Common lengths L are 100, 125, 160, 200, 250, 315, 400 and 500 mm. The usual tolerance on D is g6. These are standard sizes, not a stock list. Pins made to JIS or a maker's own standard can have a different head, so measure the old pin before ordering.",
+    },
     selection: [
       "Diameter and overall length — matched to the ejector hole with the correct fit.",
       "Material and hardness — SKD61 for general moulding, SKH51 for demanding or abrasive applications.",
@@ -66,6 +82,8 @@ const demandPages: KeywordPage[] = [
       { q: "What material are ejector pins made of?", a: "Most ejector pins are SKD61 hot-work tool steel (H13 equivalent), usually nitrided for wear resistance. SKH51 (M2 high-speed steel) pins are used for higher temperatures and abrasive, glass-filled resins." },
       { q: "What is the difference between straight and precision ejector pins?", a: "Both are constant-diameter pins; precision ejector pins are ground to a tighter diameter tolerance with a finer finish, for close-fitting holes where flash and gas venting must be controlled." },
       { q: "When should I use a rectangular (blade) ejector pin?", a: "When the part has thin ribs or narrow slots that a round pin cannot reach — the flat blade section ejects along the rib without marking the part face." },
+      { q: "What are the standard ejector pin sizes?", a: "Under ISO 6751 / DIN 1530, common pin diameters run from 2 to 20 mm, in lengths such as 100, 125, 160, 200, 250, 315, 400 and 500 mm. For example, a 6 mm pin has a 12 mm head that is 5 mm thick." },
+      { q: "How do I measure an ejector pin?", a: "Measure four things with a caliper or micrometer: pin diameter, head diameter, head thickness, and overall length including the head. For a stepped pin, also measure the thin end's diameter and length." },
       { q: "How do I order ejector pins from JIDOKA?", a: "Send the diameter, length, material and quantity — or simply your existing part number or a drawing — through the Request a Quote form and our engineering team responds with a quotation." },
     ],
     familyId: "mould-and-die",

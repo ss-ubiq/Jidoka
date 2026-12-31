@@ -15,6 +15,7 @@ import { keywordExtras } from "@/data/keywordExtras";
 import { groupsForSlices } from "@/lib/catalogueItems";
 import { metaText } from "@/lib/utils";
 import { chartHref, chartName, hasSizeChart } from "@/lib/sizeCharts";
+import { StandardSizeTable } from "@/components/products/StandardSizeTable";
 import { CatalogueGroups } from "@/components/products/CatalogueGroups";
 
 export function generateStaticParams() {
@@ -99,6 +100,8 @@ export default async function KeywordPage({ params }: { params: Promise<{ slug: 
               ))}
             </div>
           </section>
+
+          {k.standardSizes && <StandardSizeTable sizes={k.standardSizes} />}
 
           {/* What the catalogues contain */}
           {groups.length > 0 && (
